@@ -218,7 +218,9 @@ nav > a:hover {
 }
 
 .hero {
-  min-height: 690px;
+  min-height: max(690px, calc(100svh - 119px));
+  display: flex;
+  flex-direction: column;
   position: relative;
   color: #fff;
   isolation: isolate;
@@ -269,6 +271,10 @@ nav > a:hover {
 
 .hero-content {
   padding-top: 61px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .eyebrow {
@@ -358,6 +364,7 @@ h2 {
   align-items: center;
   gap: 10px;
   margin-top: 22px;
+  margin-bottom: 32px;
   padding: 7px 13px;
   border-radius: 999px;
   background: rgba(9, 47, 58, 0.62);
@@ -419,12 +426,13 @@ h2 {
 }
 
 .hero-bottom {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid #ffffff3c;
-  margin-top: 53px;
-  padding: 19px 0;
+  margin-top: auto;
+  padding: 22px 0;
   font-size: 9px;
   letter-spacing: 1.7px;
 }
@@ -1302,7 +1310,7 @@ dialog p {
 
 @media (min-width: 1600px) {
   .hero {
-    min-height: 760px;
+    min-height: max(760px, calc(100svh - 119px));
   }
 
   .hero-content {
@@ -1310,14 +1318,11 @@ dialog p {
   }
 
   .hero-spotlight {
-    margin-inline: auto;
-    flex-wrap: wrap;
-    justify-content: center;
-    font-size: 9px;
+    margin-bottom: 42px;
   }
 
   .hero-bottom {
-    margin-top: 74px;
+    margin-top: auto;
   }
 }
 
@@ -1371,7 +1376,7 @@ dialog p {
   }
 
   .hero {
-    min-height: 670px;
+    min-height: max(670px, calc(100svh - 119px));
   }
 
   .story-copy {
@@ -1443,7 +1448,7 @@ dialog p {
   }
 
   .hero {
-    min-height: 650px;
+    min-height: max(650px, calc(100svh - 97px));
   }
 
   .hero-content {
@@ -1642,12 +1647,13 @@ dialog p {
   }
 
   .hero {
-    min-height: 655px;
+    min-height: max(655px, calc(100svh - 89px));
     text-align: center;
   }
 
   .hero-content {
     padding-top: 51px;
+    align-items: center;
   }
 
   .hero h1 {
@@ -1700,7 +1706,7 @@ dialog p {
   }
 
   .hero-bottom {
-    margin-top: 36px;
+    margin-top: auto;
     padding-top: 15px;
     gap: 18px;
     flex-direction: column;
@@ -2339,7 +2345,7 @@ dialog h2 {
   }
 
   .hero {
-    min-height: 630px;
+    min-height: max(630px, calc(100svh - 89px));
   }
 
   .host h2 {
