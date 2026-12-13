@@ -1,4 +1,5 @@
 import { STRUCTURE_CARDS } from "@/data/content";
+import { InterestLink } from "@/components/InterestLink";
 
 export function FederationStructure() {
   return (
@@ -18,7 +19,7 @@ export function FederationStructure() {
         </p>
       </div>
       <div className="structure-grid">
-        {STRUCTURE_CARDS.map((card) => (
+        {STRUCTURE_CARDS.map((card, index) => (
           <article key={card.eyebrow}>
             <span>{card.eyebrow}</span>
             <h3>{card.title}</h3>
@@ -28,6 +29,16 @@ export function FederationStructure() {
                 {card.summary} <span aria-hidden="true">+</span>
               </summary>
               <p>{card.detail}</p>
+              {index === 1 ? (
+                <InterestLink
+                  className="text-link structure-cta"
+                  href="#connect"
+                  interest="Federation membership"
+                >
+                  Apply for federation membership{" "}
+                  <span aria-hidden="true">↗</span>
+                </InterestLink>
+              ) : null}
             </details>
           </article>
         ))}

@@ -6,6 +6,8 @@ export function FederationIntro() {
         <h2>
           A GLOBAL VISION.
           <br />A BEACH AT HEART.
+          <br />
+          <span>BEACH SPORT FOR ALL.</span>
         </h2>
       </div>
       <div className="intro-copy">

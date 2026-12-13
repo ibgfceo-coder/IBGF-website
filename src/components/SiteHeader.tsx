@@ -93,8 +93,8 @@ export function SiteHeader() {
           <Image
             src="/images/ibgf-logo.webp"
             alt="International Beach Games Federation logo"
-            width={80}
-            height={70}
+            width={110}
+            height={97}
           />
           <span>
             IBGF

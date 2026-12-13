@@ -15,6 +15,40 @@ export interface SportItem {
   readonly detail: string;
 }
 
+export interface HeroSlide {
+  readonly id: string;
+  readonly src: string;
+  readonly alt: string;
+  readonly discipline: string;
+}
+
+export const HERO_SLIDES: ReadonlyArray<HeroSlide> = [
+  {
+    id: "hero-volleyball",
+    src: "/images/hero.webp",
+    alt: "A beach volleyball on the sand beside a competition net",
+    discipline: "Beach Volleyball & Sand Sports",
+  },
+  {
+    id: "hero-water",
+    src: "/images/water-sports.webp",
+    alt: "A surfer riding an ocean wave",
+    discipline: "Surf Ski, Kayaking & Ocean Racing",
+  },
+  {
+    id: "hero-coast",
+    src: "/images/coast.webp",
+    alt: "A palm-lined sandy beach beside turquoise water",
+    discipline: "Coastal Rowing, Dragon Boat & Open Water",
+  },
+  {
+    id: "hero-court",
+    src: "/images/volleyball.webp",
+    alt: "A volleyball resting on a sunlit sand court",
+    discipline: "Beach Football, Cricket, Tennis & Traditional Games",
+  },
+];
+
 export const SPORT_FILTERS: ReadonlyArray<{
   readonly value: SportFilter;
   readonly label: string;
@@ -156,14 +190,242 @@ export const SPORTS: ReadonlyArray<SportItem> = [
       "Beach basketball appears in existing IBGF material. Court arrangements, format and programme details are subject to event approval.",
   },
   {
-    id: "beach-martial-arts",
+    id: "martial-arts",
     indexLabel: "12",
-    name: "Beach Martial Arts",
+    name: "Martial Arts",
     category: "traditional",
     label: "TRADITIONAL & COMBAT",
     symbol: "12",
     description: "Discipline, skill and respect, brought to the beach.",
     detail:
       "Existing IBGF material includes beach judo, karate, boxing and combat jujitsu. Discipline-specific rules and qualified supervision are required for approved programmes.",
+  },
+  {
+    id: "life-saving-sports",
+    indexLabel: "13",
+    name: "Life Saving Sports",
+    category: "water",
+    label: "WATER & ADVENTURE",
+    symbol: "13",
+    description:
+      "Rescue skill, endurance and water safety united in coastal competition.",
+    detail:
+      "Life saving sports showcase surf rescue, board, swim and beach relay disciplines. Technical rules, safety oversight and event eligibility await programme confirmation.",
+  },
+  {
+    id: "surf-ski",
+    indexLabel: "14",
+    name: "Surf Ski",
+    category: "water",
+    label: "WATER & ADVENTURE",
+    symbol: "14",
+    description:
+      "High-speed ocean paddling across swells, bays and open coastlines.",
+    detail:
+      "Surf ski racing tests endurance and wave-riding craft across coastal and open-water courses. Distances, safety craft and race formats are subject to event confirmation.",
+  },
+  {
+    id: "beach-sprint",
+    indexLabel: "15",
+    name: "Beach Sprint",
+    category: "sand",
+    label: "SAND & SPEED",
+    symbol: "15",
+    description:
+      "Explosive speed on the shoreline connecting sand starts and water transitions.",
+    detail:
+      "Beach sprint formats combine short-course sand acceleration with coastal relay or water-entry transitions, subject to approved competition rules.",
+  },
+  {
+    id: "open-water-swimming",
+    indexLabel: "16",
+    name: "Open Water Swimming",
+    category: "water",
+    label: "WATER & ADVENTURE",
+    symbol: "16",
+    description:
+      "Endurance swimming across seas, rivers, lakes and backwaters.",
+    detail:
+      "Open water swimming brings distance and relay events to natural water bodies, subject to water-quality testing, course safety and programme approval.",
+  },
+  {
+    id: "surf-board-race",
+    indexLabel: "17",
+    name: "Surf Board Race",
+    category: "water",
+    label: "WATER & ADVENTURE",
+    symbol: "17",
+    description:
+      "Prone and knee paddling through surf breaks and coastal buoys.",
+    detail:
+      "Surf board racing challenges athletes across wave zones and open turns. Equipment specifications and race categories await confirmation.",
+  },
+  {
+    id: "vaa-racing",
+    indexLabel: "18",
+    name: "Vaa Racing",
+    category: "water",
+    label: "WATER & ADVENTURE",
+    symbol: "18",
+    description:
+      "Outrigger canoe heritage powered by rhythm, balance and crew unity.",
+    detail:
+      "Va'a outrigger racing connects coastal paddling heritage with sprint and distance courses across oceans, rivers and backwaters, subject to programme confirmation.",
+  },
+  {
+    id: "sea-kayaking",
+    indexLabel: "19",
+    name: "Sea Kayaking",
+    category: "water",
+    label: "WATER & ADVENTURE",
+    symbol: "19",
+    description:
+      "Coastal touring and marathon craft built for distance and open waters.",
+    detail:
+      "Sea kayaking brings navigation, endurance and team or solo racing to coastlines, estuaries and lakes under approved safety arrangements.",
+  },
+  {
+    id: "kayak-surfing",
+    indexLabel: "20",
+    name: "Kayak Surfing",
+    category: "water",
+    label: "WATER & ADVENTURE",
+    symbol: "20",
+    description:
+      "Carving ocean waves with paddle agility and surf-zone precision.",
+    detail:
+      "Kayak surfing adapts wave riding to surf-specific kayaks, with heat formats and safety protocols subject to programme approval.",
+  },
+  {
+    id: "kite-surfing",
+    indexLabel: "21",
+    name: "Kite Surfing",
+    category: "water",
+    label: "WATER & ADVENTURE",
+    symbol: "21",
+    description:
+      "Wind-powered speed, aerial control and dynamic coastal racing.",
+    detail:
+      "Kite surfing blends wind-sport racing and freestyle expression across suitable coastal venues, subject to wind-corridor safety and federation rules.",
+  },
+  {
+    id: "dragon-boat-racing",
+    indexLabel: "22",
+    name: "Dragon Boat Racing",
+    category: "water",
+    label: "WATER & ADVENTURE",
+    symbol: "22",
+    description:
+      "Synchronised crew power across rivers, lakes, backwaters and shorelines.",
+    detail:
+      "Dragon boat racing unites large paddling crews in sprint and distance races across calm and coastal waterways, subject to event programme confirmation.",
+  },
+  {
+    id: "stand-up-paddling",
+    indexLabel: "23",
+    name: "Stand Up Paddling",
+    category: "water",
+    label: "WATER & ADVENTURE",
+    symbol: "23",
+    description:
+      "Balance, endurance and technical turns on ocean swells and flat water.",
+    detail:
+      "Stand up paddling spans sprint, technical and long-distance racing across beaches, rivers, lakes and ponds, subject to confirmed event formats.",
+  },
+  {
+    id: "coastal-rowing",
+    indexLabel: "24",
+    name: "Coastal Rowing",
+    category: "water",
+    label: "WATER & ADVENTURE",
+    symbol: "24",
+    description:
+      "Beach-launched sculling and endurance rowing through open swells.",
+    detail:
+      "Coastal rowing combines shoreline starts, buoy turns and rough-water crew stamina, subject to approved boat classes and venue conditions.",
+  },
+  {
+    id: "waveski-racing",
+    indexLabel: "25",
+    name: "Waveski Racing",
+    category: "water",
+    label: "WATER & ADVENTURE",
+    symbol: "25",
+    description:
+      "Seated paddle surfing built for speed and sharp manoeuvres in the break.",
+    detail:
+      "Waveski racing pairs paddle propulsion with surf-zone manoeuvres. Judging criteria and safety standards await programme confirmation.",
+  },
+  {
+    id: "motor-boat-racing",
+    indexLabel: "26",
+    name: "Motor Boat Racing",
+    category: "water",
+    label: "WATER & MOTORSPORT",
+    symbol: "26",
+    description:
+      "High-precision marine racing across designated coastal and inland circuits.",
+    detail:
+      "Motor boat racing requires strict marine safety corridors, environmental compliance, licensing and regulatory permissions prior to any confirmed programme.",
+  },
+  {
+    id: "darts",
+    indexLabel: "27",
+    name: "Darts",
+    category: "traditional",
+    label: "PRECISION & TRADITION",
+    symbol: "27",
+    description:
+      "Steady focus and precision play for beachside festival arenas and clubs.",
+    detail:
+      "Darts expands community, club and festival participation alongside shoreline competition, with event formats awaiting programme confirmation.",
+  },
+  {
+    id: "lagori",
+    indexLabel: "28",
+    name: "Lagori",
+    category: "traditional",
+    label: "TRADITIONAL & HERITAGE",
+    symbol: "28",
+    description:
+      "Heritage team agility, aim and strategy reimagined on sand and grounds.",
+    detail:
+      "Lagori celebrates traditional team sport heritage across sand courts and open grounds, with standardised rules subject to federation confirmation.",
+  },
+  {
+    id: "traditional-sports",
+    indexLabel: "29",
+    name: "Traditional Sports",
+    category: "traditional",
+    label: "TRADITIONAL & HERITAGE",
+    symbol: "29",
+    description:
+      "Regional sporting heritage connecting local culture with shared competition.",
+    detail:
+      "Traditional sports showcase cultural games from coastal and inland communities worldwide, with recognised disciplines and rules subject to IBGF programme approval.",
+  },
+  {
+    id: "beach-hockey",
+    indexLabel: "30",
+    name: "Beach Hockey",
+    category: "sand",
+    label: "SAND & TEAM",
+    symbol: "30",
+    description:
+      "Fast stickwork, compact pitches and high-tempo coastal team play.",
+    detail:
+      "Beach hockey adapts field hockey skills to sand pitches and waterfront venues, with pitch dimensions and event formats awaiting confirmation.",
+  },
+  {
+    id: "yoga",
+    indexLabel: "31",
+    name: "Yoga",
+    category: "traditional",
+    label: "WELLNESS & MINDFULNESS",
+    symbol: "31",
+    description:
+      "Breath, balance and mindful movement along shorelines, lakes and grounds.",
+    detail:
+      "Yoga programmes support athlete wellbeing, community participation and coastal wellness gatherings across beaches, riversides and open grounds.",
   },
 ];

@@ -10,8 +10,8 @@ export function SiteFooter() {
             <Image
               src="/images/ibgf-logo.webp"
               alt="IBGF logo"
-              width={80}
-              height={70}
+              width={110}
+              height={97}
             />
             <span>
               IBGF
