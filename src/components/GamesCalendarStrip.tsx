@@ -15,7 +15,7 @@ export function GamesCalendarStrip() {
         href="#connect"
         interest="Games updates"
       >
-        Express your interest <span aria-hidden="true">↗</span>
+        Express your interest
       </InterestLink>
     </section>
   );

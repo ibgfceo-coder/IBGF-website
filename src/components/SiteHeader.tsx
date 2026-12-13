@@ -144,7 +144,7 @@ export function SiteHeader() {
             className="button small"
             onClick={() => closeMenu(false)}
           >
-            Join the movement <span aria-hidden="true">↗</span>
+            Join the movement
           </a>
         </nav>
       </div>

@@ -292,7 +292,7 @@ export function EnquiryForm() {
       </span>
 
       <button type="submit" className="button red">
-        Preview enquiry <span aria-hidden="true">↗</span>
+        Preview enquiry
       </button>
 
       <p id="form-status" role="status">

@@ -45,7 +45,7 @@ export const STRUCTURE_CARDS = [
       "Explore a proposed pathway for national organisations and beach sport communities to connect.",
     summary: "Membership pathway",
     detail:
-      "Introduce your organisation → discuss eligibility → provide documentation → federation review. Categories, fees and eligibility need IBGF approval.",
+      "Introduce your organisation • discuss eligibility • provide documentation • federation review. Categories, fees and eligibility need IBGF approval.",
   },
   {
     eyebrow: "03 / PEOPLE & PLANET",

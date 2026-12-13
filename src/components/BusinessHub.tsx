@@ -94,7 +94,6 @@ export function BusinessHub() {
                 >
                   <span>{pathway.indexLabel}</span>
                   {pathway.title}
-                  <b aria-hidden="true">↗</b>
                 </button>
               );
             })}
@@ -122,13 +121,13 @@ export function BusinessHub() {
               className="text-link scope-open"
               onClick={() => setDialogPathway(activePathway)}
             >
-              Explore this pathway <span aria-hidden="true">↗</span>
+              Explore this pathway
             </button>
           </div>
         </div>
 
         <div className="business-note">
-          <span aria-hidden="true">↳</span>
+          <span className="note-dot" aria-hidden="true" />
           <p>
             Opportunities are proposed from the supplied memorandum. Service
             availability and the responsible operating entity are subject to
@@ -174,7 +173,7 @@ export function BusinessHub() {
                 });
               }}
             >
-              Discuss a partnership ↗
+              Discuss a partnership
             </button>
           </>
         ) : null}

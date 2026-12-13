@@ -27,7 +27,7 @@ export function FederationIntro() {
           new generation of beach sport.
         </p>
         <a className="text-link" href="#structure">
-          Meet the federation structure <span aria-hidden="true">↗</span>
+          Meet the federation structure
         </a>
       </div>
     </section>

@@ -31,7 +31,7 @@ export function HostSection() {
             className="button red"
             interest="Host destination"
           >
-            Explore hosting opportunities <span aria-hidden="true">↗</span>
+            Explore hosting opportunities
           </InterestLink>
         </div>
         <div className="host-panel">

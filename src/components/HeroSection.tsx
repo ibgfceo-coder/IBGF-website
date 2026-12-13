@@ -7,9 +7,7 @@ export function HeroSection() {
       footer={
         <div className="hero-bottom">
           <span>COMPETITION. CULTURE. CONNECTION.</span>
-          <a href="#federation">
-            Explore IBGF <span aria-hidden="true">↓</span>
-          </a>
+          <a href="#federation">Explore IBGF</a>
         </div>
       }
     >
@@ -32,17 +30,17 @@ export function HeroSection() {
       </p>
       <div className="actions">
         <a className="button red" href="#sports">
-          Discover beach sports <span aria-hidden="true">↗</span>
+          Discover beach sports
         </a>
         <InterestLink
           className="button membership-btn"
           href="#connect"
           interest="Federation membership"
         >
-          Federation membership <span aria-hidden="true">↗</span>
+          Federation membership
         </InterestLink>
         <a className="text-link white" href="#business">
-          Explore the business hub <span aria-hidden="true">↗</span>
+          Explore the business hub
         </a>
       </div>
     </HeroShowcase>

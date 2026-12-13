@@ -25,7 +25,7 @@ export function FeatureStory() {
           sport has a place for every kind of ambition.
         </p>
         <a href="#connect" className="text-link">
-          Find your way into the movement <span aria-hidden="true">↗</span>
+          Find your way into the movement
         </a>
       </div>
     </section>

@@ -35,8 +35,7 @@ export function FederationStructure() {
                   href="#connect"
                   interest="Federation membership"
                 >
-                  Apply for federation membership{" "}
-                  <span aria-hidden="true">↗</span>
+                  Apply for federation membership
                 </InterestLink>
               ) : null}
             </details>

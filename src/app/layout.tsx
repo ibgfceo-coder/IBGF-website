@@ -62,10 +62,7 @@ export default function RootLayout({
           <div className="wrap utility-inner">
             <span>INTERNATIONAL BEACH GAMES FEDERATION</span>
             <div className="utility-actions">
-              <a href="#connect">
-                A shared shore. A global community.{" "}
-                <span aria-hidden="true">↗</span>
-              </a>
+              <a href="#connect">A shared shore. A global community.</a>
               <AudioToggle />
             </div>
           </div>
