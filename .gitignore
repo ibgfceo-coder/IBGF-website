@@ -1,0 +1,23 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build output
+/.next/
+/out/
+/build
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files (never commit secrets)
+.env
+.env*.local
+
+# OS / editor noise
+.DS_Store
+
+# Authoritative prototype reference folder (kept separate and unchanged)
+ibgf-website 2/
