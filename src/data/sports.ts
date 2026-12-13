@@ -364,7 +364,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Coastal Rowing",
     category: "water",
     label: "WATER & ADVENTURE",
-    symbol: "24",
+    image: "/images/sports/coastal-rowing.webp",
+    alt: "Coastal rowing athletes sculling wide-beam shells through turquoise ocean swells",
     description:
       "Beach-launched sculling and endurance rowing through open swells.",
     detail:
@@ -376,7 +377,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Waveski Racing",
     category: "water",
     label: "WATER & ADVENTURE",
-    symbol: "25",
+    image: "/images/sports/waveski-racing.webp",
+    alt: "Waveski athlete carving across a sunlit ocean wave face with a paddle",
     description:
       "Seated paddle surfing built for speed and sharp manoeuvres in the break.",
     detail:
@@ -388,7 +390,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Motor Boat Racing",
     category: "water",
     label: "WATER & MOTORSPORT",
-    symbol: "26",
+    image: "/images/sports/motor-boat-racing.webp",
+    alt: "Sleek offshore racing powerboats speeding across bright blue coastal sea water",
     description:
       "High-precision marine racing across designated coastal and inland circuits.",
     detail:
@@ -400,7 +403,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Darts",
     category: "traditional",
     label: "PRECISION & TRADITION",
-    symbol: "27",
+    image: "/images/sports/darts.webp",
+    alt: "Athlete throwing a dart toward a sisal dartboard in a coastal pavilion",
     description:
       "Steady focus and precision play for beachside festival arenas and clubs.",
     detail:
@@ -412,7 +416,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Lagori",
     category: "traditional",
     label: "TRADITIONAL & HERITAGE",
-    symbol: "28",
+    image: "/images/sports/lagori.webp",
+    alt: "Athletes playing Lagori with stacked flat stones on golden coastal sand",
     description:
       "Heritage team agility, aim and strategy reimagined on sand and grounds.",
     detail:
@@ -424,7 +429,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Traditional Sports",
     category: "traditional",
     label: "TRADITIONAL & HERITAGE",
-    symbol: "29",
+    image: "/images/sports/traditional-sports.webp",
+    alt: "Teams competing in traditional coastal tug-of-war on golden shoreline sand",
     description:
       "Regional sporting heritage connecting local culture with shared competition.",
     detail:
@@ -436,7 +442,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Beach Hockey",
     category: "sand",
     label: "SAND & TEAM",
-    symbol: "30",
+    image: "/images/sports/beach-hockey.webp",
+    alt: "Barefoot athletes playing 5-a-side beach hockey on a sand pitch beside the sea",
     description:
       "Fast stickwork, compact pitches and high-tempo coastal team play.",
     detail:
@@ -448,7 +455,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Yoga",
     category: "traditional",
     label: "WELLNESS & MINDFULNESS",
-    symbol: "31",
+    image: "/images/sports/yoga.webp",
+    alt: "Athletes practicing Warrior II beach yoga poses beside calm morning waves",
     description:
       "Breath, balance and mindful movement along shorelines, lakes and grounds.",
     detail:
