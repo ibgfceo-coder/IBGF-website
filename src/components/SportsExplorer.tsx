@@ -67,17 +67,18 @@ export function SportsExplorer() {
           {visible.map((sport) => (
             <article key={sport.id} className="sport-card">
               <div className="sport-photo">
-                <Image
-                  src={sport.image}
-                  alt={sport.alt}
-                  fill
-                  sizes="(max-width: 600px) 100vw, (max-width: 1100px) 33vw, 412px"
-                  style={
-                    sport.imagePosition
-                      ? { objectPosition: sport.imagePosition }
-                      : undefined
-                  }
-                />
+                {sport.image ? (
+                  <Image
+                    src={sport.image}
+                    alt={sport.alt ?? sport.name}
+                    fill
+                    sizes="(max-width: 600px) 100vw, (max-width: 1100px) 33vw, 412px"
+                  />
+                ) : (
+                  <div className="plain-sport" aria-hidden="true">
+                    {sport.symbol}
+                  </div>
+                )}
                 <span className="sport-index">
                   {sport.indexLabel} / BEACH SPORTS
                 </span>

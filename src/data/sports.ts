@@ -8,9 +8,9 @@ export interface SportItem {
   readonly name: string;
   readonly category: SportCategory;
   readonly label: string;
-  readonly image: string;
-  readonly alt: string;
-  readonly imagePosition?: string;
+  readonly image?: string;
+  readonly alt?: string;
+  readonly symbol?: string;
   readonly description: string;
   readonly detail: string;
 }
@@ -48,10 +48,10 @@ export const HERO_SLIDES: ReadonlyArray<HeroSlide> = [
     discipline: "Beach Tennis, Handball, Cricket & Hockey",
   },
   {
-    id: "hero-coast",
-    src: "/images/coast.webp",
-    alt: "A palm-lined sandy beach beside turquoise water",
-    discipline: "Coastal Rowing, Dragon Boat & Traditional Games",
+    id: "hero-dragon",
+    src: "/images/sports/dragon-boat-racing.webp",
+    alt: "Dragon boat crews racing across sunlit coastal water",
+    discipline: "Dragon Boat, Vaa Racing & Traditional Games",
   },
 ];
 
@@ -234,9 +234,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Surf Ski",
     category: "water",
     label: "WATER & ADVENTURE",
-    image: "/images/water-sports.webp",
-    alt: "Ocean swell and surf-zone conditions for surf ski racing",
-    imagePosition: "75% 40%",
+    image: "/images/sports/surf-ski.webp",
+    alt: "Surf ski athletes paddling sleek racing surf skis across turquoise ocean swells",
     description:
       "High-speed ocean paddling across swells, bays and open coastlines.",
     detail:
@@ -248,9 +247,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Beach Sprint",
     category: "sand",
     label: "SAND & SPEED",
-    image: "/images/sports/life-saving-sports.webp",
-    alt: "Athletes sprinting at speed across shallow coastal surf and sand",
-    imagePosition: "25% 40%",
+    image: "/images/sports/beach-sprint.webp",
+    alt: "Sprinters launching explosively out of a beach sprint start on golden sand",
     description:
       "Explosive speed on the shoreline connecting sand starts and water transitions.",
     detail:
@@ -262,9 +260,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Open Water Swimming",
     category: "water",
     label: "WATER & ADVENTURE",
-    image: "/images/water-sports.webp",
-    alt: "Clear turquoise coastal ocean swell for open water swimming",
-    imagePosition: "60% 22%",
+    image: "/images/sports/open-water-swimming.webp",
+    alt: "Open water swimmers swimming freestyle side by side in clear blue coastal sea",
     description:
       "Endurance swimming across seas, rivers, lakes and backwaters.",
     detail:
@@ -276,9 +273,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Surf Board Race",
     category: "water",
     label: "WATER & ADVENTURE",
-    image: "/images/sports/life-saving-sports.webp",
-    alt: "Athletes entering the ocean surf carrying racing boards",
-    imagePosition: "75% 45%",
+    image: "/images/sports/surf-board-race.webp",
+    alt: "Athletes paddling prone racing surfboards across turquoise surf waves",
     description:
       "Prone and knee paddling through surf breaks and coastal buoys.",
     detail:
@@ -290,9 +286,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Vaa Racing",
     category: "water",
     label: "WATER & ADVENTURE",
-    image: "/images/coast.webp",
-    alt: "Sunlit coastal bay and open turquoise water for outrigger canoe courses",
-    imagePosition: "55% 45%",
+    image: "/images/sports/vaa-racing.webp",
+    alt: "Outrigger canoe crew paddling a Vaa racing canoe across turquoise water",
     description:
       "Outrigger canoe heritage powered by rhythm, balance and crew unity.",
     detail:
@@ -304,9 +299,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Sea Kayaking",
     category: "water",
     label: "WATER & ADVENTURE",
-    image: "/images/coast.webp",
-    alt: "Calm turquoise bay and distant headland suited to sea kayaking",
-    imagePosition: "25% 45%",
+    image: "/images/sports/sea-kayaking.webp",
+    alt: "Sea kayakers paddling touring kayaks along clear coastal bay waters",
     description:
       "Coastal touring and marathon craft built for distance and open waters.",
     detail:
@@ -318,9 +312,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Kayak Surfing",
     category: "water",
     label: "WATER & ADVENTURE",
-    image: "/images/water-sports.webp",
-    alt: "Breaking ocean wave curl for kayak surfing action",
-    imagePosition: "35% 45%",
+    image: "/images/sports/kayak-surfing.webp",
+    alt: "Athlete carving inside a curling turquoise ocean wave in a surf kayak",
     description:
       "Carving ocean waves with paddle agility and surf-zone precision.",
     detail:
@@ -332,9 +325,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Kite Surfing",
     category: "water",
     label: "WATER & ADVENTURE",
-    image: "/images/coast.webp",
-    alt: "Open breezy coastline beside turquoise water for kite surfing",
-    imagePosition: "78% 35%",
+    image: "/images/sports/kite-surfing.webp",
+    alt: "Kite surfers riding across turquoise ocean waves under colorful kites",
     description:
       "Wind-powered speed, aerial control and dynamic coastal racing.",
     detail:
@@ -346,9 +338,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Dragon Boat Racing",
     category: "water",
     label: "WATER & ADVENTURE",
-    image: "/images/coast.webp",
-    alt: "Expansive coastal waterway for dragon boat sprint and distance courses",
-    imagePosition: "42% 55%",
+    image: "/images/sports/dragon-boat-racing.webp",
+    alt: "Two dragon boats with synchronized crews racing across calm coastal bay water",
     description:
       "Synchronised crew power across rivers, lakes, backwaters and shorelines.",
     detail:
@@ -360,9 +351,8 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Stand Up Paddling",
     category: "water",
     label: "WATER & ADVENTURE",
-    image: "/images/water-sports.webp",
-    alt: "Turquoise sea waves and coastal surf for stand up paddling",
-    imagePosition: "50% 65%",
+    image: "/images/sports/stand-up-paddling.webp",
+    alt: "Stand-up paddleboard athletes racing side by side across turquoise ocean water",
     description:
       "Balance, endurance and technical turns on ocean swells and flat water.",
     detail:
@@ -374,9 +364,7 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Coastal Rowing",
     category: "water",
     label: "WATER & ADVENTURE",
-    image: "/images/sports/life-saving-sports.webp",
-    alt: "Shoreline surf zone and ocean buoys for coastal rowing launches",
-    imagePosition: "50% 25%",
+    symbol: "24",
     description:
       "Beach-launched sculling and endurance rowing through open swells.",
     detail:
@@ -388,9 +376,7 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Waveski Racing",
     category: "water",
     label: "WATER & ADVENTURE",
-    image: "/images/water-sports.webp",
-    alt: "Ocean barrel wave break for waveski surf racing",
-    imagePosition: "48% 35%",
+    symbol: "25",
     description:
       "Seated paddle surfing built for speed and sharp manoeuvres in the break.",
     detail:
@@ -402,9 +388,7 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Motor Boat Racing",
     category: "water",
     label: "WATER & MOTORSPORT",
-    image: "/images/coast.webp",
-    alt: "Open turquoise coastal water circuit beside a sandy shoreline",
-    imagePosition: "60% 52%",
+    symbol: "26",
     description:
       "High-precision marine racing across designated coastal and inland circuits.",
     detail:
@@ -416,9 +400,7 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Darts",
     category: "traditional",
     label: "PRECISION & TRADITION",
-    image: "/images/sports/beach-archery.webp",
-    alt: "Precision target range set on a sunny coastal shoreline",
-    imagePosition: "80% 42%",
+    symbol: "27",
     description:
       "Steady focus and precision play for beachside festival arenas and clubs.",
     detail:
@@ -430,9 +412,7 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Lagori",
     category: "traditional",
     label: "TRADITIONAL & HERITAGE",
-    image: "/images/sports/beach-kabaddi.webp",
-    alt: "Traditional outdoor team play on golden shoreline sand",
-    imagePosition: "72% 55%",
+    symbol: "28",
     description:
       "Heritage team agility, aim and strategy reimagined on sand and grounds.",
     detail:
@@ -444,9 +424,7 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Traditional Sports",
     category: "traditional",
     label: "TRADITIONAL & HERITAGE",
-    image: "/images/sports/beach-wrestling.webp",
-    alt: "Traditional sand-based competition beside ocean surf",
-    imagePosition: "50% 40%",
+    symbol: "29",
     description:
       "Regional sporting heritage connecting local culture with shared competition.",
     detail:
@@ -458,9 +436,7 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Beach Hockey",
     category: "sand",
     label: "SAND & TEAM",
-    image: "/images/sports/beach-rugby.webp",
-    alt: "Fast-paced coastal team sport on taped sand pitch beside ocean waves",
-    imagePosition: "35% 55%",
+    symbol: "30",
     description:
       "Fast stickwork, compact pitches and high-tempo coastal team play.",
     detail:
@@ -472,9 +448,7 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Yoga",
     category: "traditional",
     label: "WELLNESS & MINDFULNESS",
-    image: "/images/coast.webp",
-    alt: "Serene sandy shoreline and palm trees beside calm turquoise water for coastal yoga",
-    imagePosition: "30% 62%",
+    symbol: "31",
     description:
       "Breath, balance and mindful movement along shorelines, lakes and grounds.",
     detail:
