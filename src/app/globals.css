@@ -3,7 +3,7 @@
   --red: #dc2e3c;
   --sand: #f4f2eb;
   --teal: #08757e;
-  --muted: #59686a;
+  --muted: #435456;
   --line: #d8dedb;
 }
 
@@ -20,7 +20,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: #fff;
-  font: 15px/1.65 var(--font-manrope), Arial, sans-serif;
+  font: 16px/1.68 var(--font-manrope), Arial, sans-serif;
 }
 
 body.menu-open {
@@ -163,7 +163,7 @@ nav {
   display: flex;
   align-items: center;
   gap: 28px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 nav > a:not(.button) {
@@ -184,7 +184,7 @@ nav > a:hover {
   border: 0;
   color: #fff;
   padding: 17px 26px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: bold;
   line-height: 1.5;
   transition: background 0.2s, transform 0.2s;
@@ -264,8 +264,8 @@ nav > a:hover {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(4, 30, 37, 0.9), rgba(4, 30, 37, 0.6) 43%, rgba(4, 30, 37, 0.05) 78%),
-    linear-gradient(0deg, rgba(4, 30, 37, 0.8), transparent 28%);
+    linear-gradient(90deg, rgba(4, 30, 37, 0.92), rgba(4, 30, 37, 0.68) 46%, rgba(4, 30, 37, 0.14) 82%),
+    linear-gradient(0deg, rgba(4, 30, 37, 0.84), transparent 32%);
   z-index: -2;
 }
 
@@ -278,7 +278,7 @@ nav > a:hover {
 }
 
 .eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
   letter-spacing: 2px;
   margin: 0 0 21px;
@@ -334,8 +334,8 @@ h2 {
 }
 
 .hero-description {
-  font-size: 14px;
-  color: #eef1ed;
+  font-size: 16px;
+  color: #f5f8f6;
   line-height: 1.75;
 }
 
@@ -367,12 +367,12 @@ h2 {
   margin-bottom: 32px;
   padding: 7px 13px;
   border-radius: 999px;
-  background: rgba(9, 47, 58, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  font-size: 10px;
+  background: rgba(9, 47, 58, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 11px;
   letter-spacing: 0.9px;
   text-transform: uppercase;
-  color: #eef1ed;
+  color: #f5f8f6;
 }
 
 .hero-spotlight strong {
@@ -408,7 +408,7 @@ h2 {
   justify-content: flex-start;
   gap: 8px;
   font-weight: bold;
-  font-size: 12px;
+  font-size: 13px;
   padding: 8px 0;
   border: 0;
   border-bottom: 1px solid var(--ink);
@@ -433,12 +433,12 @@ h2 {
   border-top: 1px solid #ffffff3c;
   margin-top: auto;
   padding: 22px 0;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1.7px;
 }
 
 .hero-bottom a {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.5px;
 }
 
@@ -468,7 +468,7 @@ h2 {
 }
 
 .shore-strip span:first-child {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1.5px;
 }
 
@@ -520,14 +520,14 @@ h2 {
 }
 
 .intro-copy .lead {
-  font-size: 23px;
+  font-size: 25px;
   line-height: 1.4;
   color: var(--ink);
   margin-bottom: 22px;
 }
 
 .intro-copy p {
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .intro-copy a {
@@ -545,8 +545,8 @@ h2 {
 
 .section-heading > p,
 .section-heading > div + div {
-  max-width: 340px;
-  font-size: 13px;
+  max-width: 390px;
+  font-size: 15px;
   color: var(--muted);
   margin-bottom: 0;
 }
@@ -563,7 +563,7 @@ h2 {
 }
 
 .chip {
-  font-size: 11px;
+  font-size: 13px;
   background: transparent;
   border: 1px solid #c5cfca;
   border-radius: 30px;
@@ -625,7 +625,7 @@ h2 {
   left: 18px;
   z-index: 1;
   color: #fff;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 
@@ -635,7 +635,7 @@ h2 {
   left: 18px;
   z-index: 1;
   color: #fff;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1.5px;
 }
 
@@ -654,7 +654,7 @@ h2 {
 }
 
 .sport-card p {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-bottom: 18px;
 }
@@ -662,7 +662,7 @@ h2 {
 .sport-card .text-link {
   margin-top: auto;
   width: 100%;
-  font-size: 11px;
+  font-size: 13px;
   border-bottom: 0;
 }
 
@@ -674,7 +674,7 @@ h2 {
 }
 
 .sports-foot p {
-  font-size: 12px;
+  font-size: 14px;
   margin-bottom: 0;
 }
 
@@ -696,7 +696,7 @@ h2 {
 .host-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #062b36ee, #062b3677);
+  background: linear-gradient(90deg, rgba(4, 30, 37, 0.94), rgba(4, 30, 37, 0.62));
   z-index: -2;
 }
 
@@ -716,8 +716,9 @@ h2 {
 }
 
 .host-content > div > p:not(.eyebrow) {
-  max-width: 380px;
-  font-size: 13px;
+  max-width: 410px;
+  font-size: 15px;
+  color: #eef3f3;
   margin: 24px 0;
 }
 
@@ -729,7 +730,7 @@ h2 {
 }
 
 .host-panel .eyebrow {
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .host-panel > div {
@@ -744,17 +745,17 @@ h2 {
   left: 0;
   top: 22px;
   color: #edcf94;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .host-panel h3 {
-  font-size: 16px;
+  font-size: 18px;
   margin-bottom: 7px;
 }
 
 .host-panel p {
-  font-size: 12px;
-  color: #e0e8e8;
+  font-size: 14px;
+  color: #eef3f3;
   margin-bottom: 0;
 }
 
@@ -768,7 +769,7 @@ h2 {
 }
 
 .games-note > div {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1px;
   font-weight: bold;
 }
@@ -783,7 +784,7 @@ h2 {
 }
 
 .games-note p {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0;
 }
@@ -794,7 +795,7 @@ h2 {
 
 .concept-label {
   display: inline-block;
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 1px;
   border: 1px solid #d5deda;
   padding: 5px 8px;
@@ -825,12 +826,12 @@ h2 {
   border-bottom: 1px solid var(--line);
   background: white;
   padding: 17px 13px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .business-tabs button > span {
-  font-size: 9px;
-  color: #6b7e80;
+  font-size: 11px;
+  color: #4a5c5e;
   margin-right: 12px;
 }
 
@@ -865,7 +866,7 @@ h2 {
 }
 
 .business-detail > p {
-  font-size: 13px;
+  font-size: 15px;
   max-width: 580px;
   color: var(--muted);
 }
@@ -881,7 +882,7 @@ h2 {
   background: #fff;
   border: 1px solid #d9ded8;
   padding: 7px 10px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .business-detail .text-link {
@@ -906,7 +907,7 @@ h2 {
 }
 
 .business-note p {
-  font-size: 10px;
+  font-size: 12px;
   max-width: 790px;
   margin: 0;
 }
@@ -935,7 +936,7 @@ h2 {
 }
 
 .structure-grid article > span {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1.3px;
   color: var(--teal);
 }
@@ -946,7 +947,7 @@ h2 {
 }
 
 .structure-grid p {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -957,7 +958,7 @@ details summary {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: bold;
   padding: 17px 0;
 }
@@ -1006,7 +1007,7 @@ details summary span {
   bottom: 24px;
   left: 40px;
   color: white;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 2px;
   text-shadow: 0 1px 5px #000;
 }
@@ -1020,14 +1021,14 @@ details summary span {
 }
 
 .story-copy p:not(.eyebrow) {
-  max-width: 350px;
-  font-size: 13px;
+  max-width: 390px;
+  font-size: 15px;
   margin-top: 25px;
   color: var(--muted);
 }
 
 .story-copy .text-link {
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .faq {
@@ -1046,11 +1047,11 @@ details summary span {
 
 .faq-list summary {
   padding: 22px 0;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .faq-list p {
-  font-size: 12px;
+  font-size: 14px;
   max-width: 580px;
   color: var(--muted);
 }
@@ -1075,17 +1076,17 @@ details summary span {
 }
 
 .connect-grid > div > p:not(.eyebrow) {
-  font-size: 13px;
+  font-size: 15px;
   margin-top: 26px;
-  color: #d5e0e0;
+  color: #e4ecec;
 }
 
 .connect-types {
   display: flex;
   flex-direction: column;
   margin-top: 40px;
-  font-size: 11px;
-  color: #d5e0e0;
+  font-size: 13px;
+  color: #e4ecec;
   gap: 11px;
 }
 
@@ -1105,7 +1106,7 @@ details summary span {
 }
 
 .demo-note {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.7px;
   background: #ffffff0d;
   border: 1px solid #ffffff33;
@@ -1125,7 +1126,7 @@ details summary span {
 
 .field label {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   margin-bottom: 6px;
   color: #f2f6f4;
 }
@@ -1139,8 +1140,8 @@ textarea {
   border: 1px solid #ffffff55;
   border-radius: 0;
   color: #fff;
-  padding: 10px 12px;
-  font-size: 12px;
+  padding: 11px 13px;
+  font-size: 14px;
 }
 
 select option {
@@ -1166,7 +1167,7 @@ textarea[aria-invalid="true"] {
 
 .error {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   color: #ffb7b1;
   margin-top: 4px;
 }
@@ -1175,8 +1176,8 @@ textarea[aria-invalid="true"] {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 10px;
-  color: #d5e0e0;
+  font-size: 12px;
+  color: #e4ecec;
   margin-bottom: 5px;
 }
 
@@ -1194,7 +1195,7 @@ form .button {
 }
 
 #form-status {
-  font-size: 12px;
+  font-size: 14px;
   margin-top: 14px;
   color: #edcf94;
 }
@@ -1227,8 +1228,8 @@ footer {
 .footer-top > div {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  font-size: 11px;
+  gap: 10px;
+  font-size: 13px;
   padding-top: 10px;
 }
 
@@ -1242,8 +1243,8 @@ footer {
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  font-size: 9px;
-  color: #657475;
+  font-size: 11px;
+  color: #4a595a;
 }
 
 .skip {
@@ -1293,7 +1294,7 @@ dialog h2 {
 
 dialog ul {
   padding-left: 20px;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 dialog .close-dialog {
@@ -1304,7 +1305,7 @@ dialog .close-dialog {
 }
 
 dialog p {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
 }
 
@@ -1333,7 +1334,7 @@ dialog p {
 
   nav {
     gap: 17px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .brand img {
@@ -1460,7 +1461,7 @@ dialog p {
   }
 
   .hero-description {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .hero h1 > span {
@@ -1556,7 +1557,7 @@ dialog p {
 
   .business-tabs button {
     padding-inline: 10px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .structure {
@@ -1607,7 +1608,7 @@ dialog p {
   }
 
   .footer-bottom {
-    font-size: 8px;
+    font-size: 10px;
   }
 }
 
@@ -1652,7 +1653,7 @@ dialog p {
   }
 
   .hero-content {
-    padding-top: 51px;
+    padding-top: 34px;
     align-items: center;
   }
 
@@ -1673,14 +1674,14 @@ dialog p {
 
   .hero .eyebrow {
     justify-content: center;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 1.5px;
   }
 
   .hero-description {
-    font-size: 12px;
-    margin: 23px auto 0;
-    max-width: 310px;
+    font-size: 14px;
+    margin: 18px auto 0;
+    max-width: 330px;
   }
 
   .desktop {
@@ -1700,9 +1701,11 @@ dialog p {
 
   .hero-spotlight {
     margin-inline: auto;
+    margin-top: 18px;
+    margin-bottom: 18px;
     flex-wrap: wrap;
     justify-content: center;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .hero-bottom {
@@ -1710,7 +1713,7 @@ dialog p {
     padding-top: 15px;
     gap: 18px;
     flex-direction: column;
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .hero-image {
@@ -1733,7 +1736,7 @@ dialog p {
   }
 
   .shore-strip span:first-child {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .shore-strip b {
@@ -1755,7 +1758,7 @@ dialog p {
 
   .eyebrow {
     justify-content: center;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 1.5px;
     margin-bottom: 16px;
   }
@@ -1776,11 +1779,11 @@ dialog p {
   }
 
   .intro-copy .lead {
-    font-size: 20px;
+    font-size: 21px;
   }
 
   .intro-copy p {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .section-heading {
@@ -1794,7 +1797,7 @@ dialog p {
   .section-heading > p,
   .section-heading > div + div {
     max-width: 350px;
-    font-size: 12px;
+    font-size: 14px;
     margin-inline: auto;
   }
 
@@ -1804,7 +1807,7 @@ dialog p {
   }
 
   .chip {
-    font-size: 10px;
+    font-size: 12px;
     padding: 8px 13px;
   }
 
@@ -1828,8 +1831,8 @@ dialog p {
   }
 
   .sport-card p {
-    font-size: 12px;
-    max-width: 300px;
+    font-size: 14px;
+    max-width: 320px;
   }
 
   .sport-card .text-link {
@@ -1855,13 +1858,13 @@ dialog p {
 
   .host-content > div > p:not(.eyebrow) {
     margin: 22px auto;
-    font-size: 12px;
+    font-size: 14px;
     max-width: 340px;
   }
 
   .host .button {
     max-width: 100%;
-    font-size: 11px;
+    font-size: 12px;
     gap: 16px;
   }
 
@@ -1875,7 +1878,7 @@ dialog p {
 
   .host-panel .eyebrow {
     justify-content: flex-start;
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .host-panel > div {
@@ -1888,7 +1891,7 @@ dialog p {
   }
 
   .host-panel h3 {
-    font-size: 15px;
+    font-size: 17px;
   }
 
   .games-note {
@@ -1919,13 +1922,13 @@ dialog p {
   .business-tabs button {
     padding: 12px 9px;
     border: 1px solid var(--line);
-    font-size: 10px;
+    font-size: 12px;
     gap: 5px;
   }
 
   .business-tabs button > span {
     margin-right: 2px;
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .business-tabs button b {
@@ -1948,7 +1951,7 @@ dialog p {
   }
 
   .business-detail > p {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .service-tags {
@@ -1956,7 +1959,7 @@ dialog p {
   }
 
   .service-tags span {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .business-note {
@@ -1969,7 +1972,7 @@ dialog p {
   }
 
   .business-note p {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .structure {
@@ -1989,7 +1992,7 @@ dialog p {
   }
 
   .structure-grid article > span {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .structure-grid h3 {
@@ -2019,7 +2022,7 @@ dialog p {
     left: 0;
     right: 0;
     text-align: center;
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .story-copy {
@@ -2036,7 +2039,7 @@ dialog p {
   }
 
   .story-copy .text-link {
-    font-size: 10px;
+    font-size: 12px;
     gap: 14px;
   }
 
@@ -2051,12 +2054,12 @@ dialog p {
   }
 
   .faq-list summary {
-    font-size: 12px;
+    font-size: 14px;
     gap: 16px;
   }
 
   .faq-list p {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .connect-grid {
@@ -2070,7 +2073,7 @@ dialog p {
   }
 
   .connect-grid > div > p:not(.eyebrow) {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .connect-types {
@@ -2088,23 +2091,23 @@ dialog p {
   }
 
   .field label {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   input,
   textarea,
   select {
     font-size: 16px;
-    padding: 9px;
+    padding: 10px;
     width: 100%;
   }
 
   .check {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .demo-note {
-    font-size: 8px;
+    font-size: 10px;
     text-align: center;
   }
 
@@ -2127,7 +2130,7 @@ dialog p {
 
   .footer-top > div {
     padding: 0;
-    font-size: 10px;
+    font-size: 12px;
     gap: 10px;
   }
 
@@ -2136,7 +2139,7 @@ dialog p {
     align-items: center;
     text-align: center;
     gap: 10px;
-    font-size: 8px;
+    font-size: 10px;
   }
 
   dialog h2 {
