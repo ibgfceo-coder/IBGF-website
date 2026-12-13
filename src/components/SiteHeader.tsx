@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AudioToggle } from "@/components/AudioToggle";
 import { NAV_LINKS } from "@/data/content";
 
 export function SiteHeader() {
@@ -139,6 +140,7 @@ export function SiteHeader() {
               {link.label}
             </a>
           ))}
+          <AudioToggle />
           <a
             href="#connect"
             className="button small"

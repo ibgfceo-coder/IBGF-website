@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { manrope, outfit } from "@/app/fonts";
-import { AudioToggle } from "@/components/AudioToggle";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
@@ -58,15 +57,6 @@ export default function RootLayout({
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <div className="utility">
-          <div className="wrap utility-inner">
-            <span>INTERNATIONAL BEACH GAMES FEDERATION</span>
-            <div className="utility-actions">
-              <a href="#connect">A shared shore. A global community.</a>
-              <AudioToggle />
-            </div>
-          </div>
-        </div>
         <SiteHeader />
         {children}
         <SiteFooter />

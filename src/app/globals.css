@@ -77,51 +77,30 @@ img {
   margin: auto;
 }
 
-.utility {
-  background: var(--ink);
-  color: #fff;
-  font-size: 10px;
-  letter-spacing: 1.25px;
-}
-
-.utility-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding-block: 8px;
-}
-
-.utility-actions {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
 .audio-toggle {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: var(--sand);
+  border: 1px solid var(--line);
   border-radius: 999px;
-  color: #fff;
-  padding: 4px 11px;
-  font-size: 9px;
+  color: var(--ink);
+  padding: 7px 13px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  transition: background 0.2s, border-color 0.2s;
+  letter-spacing: 0.3px;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
   flex-shrink: 0;
 }
 
 .audio-toggle:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: #edcf94;
+  background: #e9e5da;
+  border-color: var(--ink);
 }
 
 .audio-toggle[aria-pressed="true"] {
-  border-color: #edcf94;
+  background: var(--ink);
+  border-color: var(--ink);
   color: #edcf94;
 }
 
@@ -129,21 +108,13 @@ img {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--teal);
   display: inline-block;
 }
 
 .audio-toggle[aria-pressed="true"] .audio-dot {
+  background: #edcf94;
   animation: pulseDot 1.6s ease-in-out infinite;
-}
-
-.utility a {
-  font-size: 10px;
-  letter-spacing: 0.2px;
-}
-
-.utility a span {
-  margin-left: 14px;
 }
 
 .nav {
@@ -1425,14 +1396,6 @@ dialog p {
 }
 
 @media (max-width: 850px) {
-  .utility-inner > span {
-    font-size: 8px;
-  }
-
-  .utility-inner > a {
-    font-size: 9px;
-  }
-
   .nav {
     height: 96px;
   }
@@ -1450,7 +1413,7 @@ dialog p {
   nav {
     display: none;
     position: fixed;
-    top: var(--mobile-nav-top, 128px);
+    top: var(--mobile-nav-top, 96px);
     bottom: 0;
     left: 0;
     right: 0;
@@ -1466,6 +1429,12 @@ dialog p {
 
   nav.open {
     display: flex;
+  }
+
+  nav .audio-toggle {
+    align-self: flex-start;
+    font-size: 13px;
+    padding: 10px 16px;
   }
 
   nav .button {
@@ -1646,21 +1615,6 @@ dialog p {
     width: calc(100% - 40px);
   }
 
-  .utility-inner {
-    justify-content: space-between;
-    padding-block: 7px;
-    gap: 8px;
-  }
-
-  .utility-inner > span {
-    font-size: 8px;
-    letter-spacing: 0.9px;
-  }
-
-  .utility-actions > a {
-    display: none;
-  }
-
   .nav {
     height: 88px;
   }
@@ -1684,7 +1638,7 @@ dialog p {
   }
 
   nav {
-    top: var(--mobile-nav-top, 115px);
+    top: var(--mobile-nav-top, 88px);
   }
 
   .hero {
