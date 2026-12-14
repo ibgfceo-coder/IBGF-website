@@ -4,6 +4,11 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { INTEREST_OPTIONS, type InterestOption } from "@/data/content";
 import { useEnquiryInterest } from "@/components/EnquiryInterestContext";
 import {
+  clearStoredAttribution,
+  getSubmissionAttribution,
+} from "@/lib/attribution";
+import { submitEnquiry } from "@/lib/enquiry-api";
+import {
   INITIAL_ENQUIRY_VALUES,
   VALIDATED_FIELD_ORDER,
   validateAllEnquiryFields,
@@ -13,8 +18,22 @@ import {
   type ValidatedFieldId,
 } from "@/lib/enquiry-validation";
 
-const DEMO_STATUS_MESSAGE =
-  "Demo validation complete. No information was sent or saved. A live enquiry service will be connected after approval.";
+// Final privacy/legal consent wording remains flagged for client approval before public launch.
+const FORM_NOTICE_MESSAGE = "Submit an enquiry to IBGF.";
+const CONSENT_LABEL =
+  "I agree that the information I provide may be used to respond to my enquiry.";
+const SUBMIT_BUTTON_IDLE = "Submit enquiry";
+const SUBMIT_BUTTON_PENDING = "Submitting…";
+const STATUS_LOADING_MESSAGE = "Submitting…";
+const STATUS_SAVED_MESSAGE = "Your enquiry has been saved.";
+const STATUS_VALIDATION_MESSAGE =
+  "Please check the highlighted fields and try again.";
+const STATUS_FAILURE_MESSAGE =
+  "We couldn’t confirm your enquiry was saved. Please try again.";
+const STATUS_TIMEOUT_MESSAGE =
+  "We couldn’t confirm whether your enquiry was saved. Please wait before trying again.";
+
+type StatusTone = "idle" | "pending" | "success" | "error";
 
 export function EnquiryForm() {
   const [values, setValues] = useState<EnquiryFormValues>(
@@ -24,10 +43,13 @@ export function EnquiryForm() {
   const [validatedFields, setValidatedFields] = useState<
     Partial<Record<ValidatedFieldId, boolean>>
   >({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
+  const [statusTone, setStatusTone] = useState<StatusTone>("idle");
 
   const { registerInterestHandler, registerNameInput } = useEnquiryInterest();
 
+  const submittingRef = useRef(false);
   const nameRef = useRef<HTMLInputElement | null>(null);
   const emailRef = useRef<HTMLInputElement | null>(null);
   const organisationRef = useRef<HTMLInputElement | null>(null);
@@ -40,7 +62,10 @@ export function EnquiryForm() {
     registerNameInput(nameRef.current);
     registerInterestHandler((interest: InterestOption) => {
       setValues((prev) => ({ ...prev, interest }));
-      setStatusMessage("");
+      if (!submittingRef.current) {
+        setStatusMessage("");
+        setStatusTone("idle");
+      }
       setErrors((prev) => {
         if (!prev.interest) return prev;
         const next = { ...prev };
@@ -74,7 +99,10 @@ export function EnquiryForm() {
   ) => {
     const nextValues = { ...values, [field]: value };
     setValues(nextValues);
-    setStatusMessage("");
+    if (!submittingRef.current) {
+      setStatusMessage("");
+      setStatusTone("idle");
+    }
 
     if (field !== "website") {
       const validatedField = field as ValidatedFieldId;
@@ -93,8 +121,12 @@ export function EnquiryForm() {
     }
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (submittingRef.current) {
+      return;
+    }
 
     if (values.website) {
       return;
@@ -109,14 +141,53 @@ export function EnquiryForm() {
     }
     setValidatedFields(allValidated);
     setErrors(nextErrors);
-    setStatusMessage("");
 
     if (firstInvalidField) {
+      setStatusMessage("");
+      setStatusTone("idle");
       focusField(firstInvalidField);
       return;
     }
 
-    setStatusMessage(DEMO_STATUS_MESSAGE);
+    submittingRef.current = true;
+    setIsSubmitting(true);
+    setStatusTone("pending");
+    setStatusMessage(STATUS_LOADING_MESSAGE);
+
+    try {
+      const attribution = getSubmissionAttribution();
+      const result = await submitEnquiry(values, attribution);
+
+      if (result.kind === "saved") {
+        clearStoredAttribution();
+        setValues(INITIAL_ENQUIRY_VALUES);
+        setErrors({});
+        setValidatedFields({});
+        setStatusTone("success");
+        setStatusMessage(STATUS_SAVED_MESSAGE);
+        return;
+      }
+
+      if (result.kind === "validation_error") {
+        setErrors(result.fieldErrors);
+        setStatusTone("error");
+        setStatusMessage(STATUS_VALIDATION_MESSAGE);
+        if (result.firstInvalidField) {
+          focusField(result.firstInvalidField);
+        }
+        return;
+      }
+
+      setStatusTone("error");
+      setStatusMessage(
+        result.kind === "timeout"
+          ? STATUS_TIMEOUT_MESSAGE
+          : STATUS_FAILURE_MESSAGE
+      );
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   const getAriaInvalid = (
@@ -127,8 +198,13 @@ export function EnquiryForm() {
   };
 
   return (
-    <form id="enquiry" noValidate onSubmit={handleSubmit}>
-      <p className="demo-note">UI DEMO · No information is sent or saved.</p>
+    <form
+      id="enquiry"
+      noValidate
+      aria-busy={isSubmitting}
+      onSubmit={handleSubmit}
+    >
+      <p className="demo-note">{FORM_NOTICE_MESSAGE}</p>
 
       <div className="form-row">
         <div className="field">
@@ -284,18 +360,26 @@ export function EnquiryForm() {
           aria-describedby="consent-error"
           onChange={(e) => updateField("consent", e.target.checked)}
         />{" "}
-        I understand this is a design demo and my enquiry will not be
-        delivered. *
+        {CONSENT_LABEL} *
       </label>
       <span className="error" id="consent-error">
         {errors.consent ?? ""}
       </span>
 
-      <button type="submit" className="button red">
-        Preview enquiry
+      <button
+        type="submit"
+        className="button red"
+        disabled={isSubmitting}
+        aria-busy={isSubmitting}
+      >
+        {isSubmitting ? SUBMIT_BUTTON_PENDING : SUBMIT_BUTTON_IDLE}
       </button>
 
-      <p id="form-status" role="status">
+      <p
+        id="form-status"
+        role="status"
+        className={statusTone === "error" ? "error-status" : undefined}
+      >
         {statusMessage}
       </p>
     </form>

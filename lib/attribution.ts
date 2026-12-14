@@ -1,23 +1,152 @@
 /**
- * CAMPAIGN ATTRIBUTION PLACEHOLDER (INACTIVE)
+ * CAMPAIGN ATTRIBUTION UTILITY
  *
- * No tracking allowlist, analytics tool, or backend tracking contract has been approved.
- * Do NOT read URL query parameters, write to sessionStorage/localStorage, or load pixels here yet.
- *
- * Pending client & backend approvals required before implementing live attribution:
- * 1. Exact allowlisted query parameter keys (e.g., approved UTM / campaign / referral keys).
- * 2. Maximum character lengths, sanitization/normalization rules, and allowed character sets.
- * 3. Approved storage key and lifetime rules in client-only `sessionStorage`.
- * 4. Backend payload field mapping (if any) once the live enquiry API contract is finalized.
- *
- * Required behavior once approved (using a lightweight Client Component + this module):
- * - Capture ONLY explicitly approved keys; trim and bound values; ignore unknown query params.
- * - Never store form PII or sensitive fields in attribution storage.
- * - Preserve captured attribution across clean-URL client navigation.
- * - Allow enquiry submission even when no attribution parameters are present.
- * - Never clear attribution on demo submissions, validation failures, or failed API requests.
- * - Clear consumed attribution ONLY after a verified successful response from the authorized live API.
+ * Approved standard UTM allowlist only:
+ * utm_source, utm_medium, utm_campaign, utm_content, utm_term.
+ * Excludes unapproved click-ID/ad-platform keys, unknown query parameters, and form PII.
  */
-export type PendingAttributionAllowlist = ReadonlyArray<never>;
+export const APPROVED_ATTRIBUTION_KEYS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+] as const;
 
-export const APPROVED_ATTRIBUTION_KEYS: PendingAttributionAllowlist = [];
+export type ApprovedAttributionKey = (typeof APPROVED_ATTRIBUTION_KEYS)[number];
+export type ApprovedUtmParams = Partial<Record<ApprovedAttributionKey, string>>;
+
+export const ATTRIBUTION_STORAGE_KEY = "ibgf_campaign_attribution_v1";
+export const ATTRIBUTION_MAX_VALUE_LENGTH = 100;
+
+let memoryAttributionFallback: ApprovedUtmParams | null = null;
+let storageWriteFailed = false;
+
+function sanitizeAttributionRecord(raw: unknown): ApprovedUtmParams {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return {};
+  }
+
+  const record = raw as Record<string, unknown>;
+  const cleaned: ApprovedUtmParams = {};
+
+  for (const key of APPROVED_ATTRIBUTION_KEYS) {
+    const rawVal = record[key];
+    if (typeof rawVal !== "string") continue;
+    const trimmed = rawVal.trim().slice(0, ATTRIBUTION_MAX_VALUE_LENGTH);
+    if (trimmed) {
+      cleaned[key] = trimmed;
+    }
+  }
+
+  return cleaned;
+}
+
+export function extractApprovedUtmFromSearch(search: string): ApprovedUtmParams {
+  if (!search) return {};
+
+  const query = search.startsWith("?") ? search.slice(1) : search;
+  if (!query) return {};
+
+  const params = new URLSearchParams(query);
+  const extracted: ApprovedUtmParams = {};
+
+  for (const key of APPROVED_ATTRIBUTION_KEYS) {
+    const rawVal = params.get(key);
+    if (rawVal === null) continue;
+    const trimmed = rawVal.trim().slice(0, ATTRIBUTION_MAX_VALUE_LENGTH);
+    if (trimmed) {
+      extracted[key] = trimmed;
+    }
+  }
+
+  return extracted;
+}
+
+function getMemoryFallback(): ApprovedUtmParams | null {
+  if (
+    memoryAttributionFallback &&
+    Object.keys(memoryAttributionFallback).length > 0
+  ) {
+    return { ...memoryAttributionFallback };
+  }
+  return null;
+}
+
+function readStoredAttribution(): ApprovedUtmParams | null {
+  if (typeof window === "undefined") return null;
+
+  try {
+    const raw = window.sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY);
+    if (!raw) {
+      return storageWriteFailed ? getMemoryFallback() : null;
+    }
+    const parsed: unknown = JSON.parse(raw);
+    const cleaned = sanitizeAttributionRecord(parsed);
+    if (Object.keys(cleaned).length > 0) {
+      memoryAttributionFallback = cleaned;
+      return cleaned;
+    }
+    return null;
+  } catch {
+    // Graceful fallback when sessionStorage is restricted or corrupt.
+    return getMemoryFallback();
+  }
+}
+
+function writeStoredAttribution(params: ApprovedUtmParams): void {
+  if (typeof window === "undefined") return;
+  if (Object.keys(params).length === 0) return;
+
+  memoryAttributionFallback = { ...params };
+  storageWriteFailed = false;
+
+  try {
+    window.sessionStorage.setItem(
+      ATTRIBUTION_STORAGE_KEY,
+      JSON.stringify(params)
+    );
+  } catch {
+    // Keep memory fallback when sessionStorage writes fail (e.g. setItem throws).
+    storageWriteFailed = true;
+  }
+}
+
+/**
+ * Captures approved UTM parameters from the live URL if present, updating session
+ * storage; otherwise preserves previously stored attribution for clean-URL visits.
+ */
+export function captureAttributionFromLocation(): ApprovedUtmParams | null {
+  if (typeof window === "undefined") return null;
+
+  const liveParams = extractApprovedUtmFromSearch(window.location.search);
+  if (Object.keys(liveParams).length > 0) {
+    writeStoredAttribution(liveParams);
+    return liveParams;
+  }
+
+  return readStoredAttribution();
+}
+
+/**
+ * Resolves attribution for submission: live URL parameters take priority;
+ * falls back to stored session attribution when the current URL has none.
+ */
+export function getSubmissionAttribution(): ApprovedUtmParams | null {
+  return captureAttributionFromLocation();
+}
+
+/**
+ * Clears stored attribution only after verified enquiry persistence.
+ */
+export function clearStoredAttribution(): void {
+  memoryAttributionFallback = null;
+  storageWriteFailed = false;
+
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(ATTRIBUTION_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors on restricted browsers.
+  }
+}

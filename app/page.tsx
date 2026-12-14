@@ -1,3 +1,4 @@
+import { AttributionCapture } from "@/components/AttributionCapture";
 import { EnquiryInterestProvider } from "@/components/EnquiryInterestContext";
 import { ScrollAnimations } from "@/components/ScrollAnimations";
 import { HeroSection } from "@/components/HeroSection";
@@ -15,6 +16,7 @@ import { EnquirySection } from "@/components/EnquirySection";
 export default function HomePage() {
   return (
     <EnquiryInterestProvider>
+      <AttributionCapture />
       <ScrollAnimations />
       <main id="main">
         <HeroSection />

@@ -51,8 +51,8 @@ export function isValidInterestOption(value: string): value is InterestOption {
 }
 
 /**
- * Validates a single enquiry field using the approved client-side rules.
- * Keeps demo acknowledgement (`consent`) distinct from any future privacy/terms consent.
+ * Validates a single enquiry field using the shared client and server rules.
+ * Final privacy/legal consent wording remains flagged for client approval before public launch.
  */
 export function validateEnquiryField(
   field: ValidatedFieldId,
@@ -60,7 +60,9 @@ export function validateEnquiryField(
 ): string {
   switch (field) {
     case "consent":
-      return values.consent ? "" : "Please acknowledge the demo notice.";
+      return values.consent
+        ? ""
+        : "Please confirm consent before submitting your enquiry.";
 
     case "name": {
       const v = values.name.trim();
@@ -148,26 +150,12 @@ export function trimEnquiryValues(values: EnquiryFormValues): EnquiryFormValues 
 }
 
 /**
- * REQUIRED INFORMATION BEFORE LIVE BACKEND INTEGRATION
+ * LIVE ENQUIRY INTEGRATION NOTES
  *
- * This frontend currently operates strictly in demo mode (`UI DEMO · No information is sent or saved.`).
- * Before connecting any live enquiry service, the backend developer and client must confirm:
+ * Connected to same-origin `POST /api/signup`, which shares these exact field
+ * validation rules via `server/validators/lead.validator.ts`.
  *
- * 1. Endpoint & Contract:
- *    - Authorized API URL, HTTP method, authentication/CORS headers, exact request payload field names,
- *      and expected success / validation-error / server-error response shapes.
- * 2. Server-Side Validation Parity:
- *    - Equivalent trimming and validation rules for name (2–80, >=1 Unicode letter), email (syntax, <=254),
- *      organisation (optional, <=120), country/region (2–80, >=1 Unicode letter), interest (allowlisted
- *      against INTEREST_OPTIONS), message (10–2000), and explicit consent/privacy confirmation.
- *    - Candidate schema libraries (such as Zod) may be evaluated during implementation, not assumed now.
- * 3. Spam & Abuse Protection:
- *    - Agreed anti-bot strategy (e.g., Turnstile / reCAPTCHA / server-side honeypot verification —
- *      candidate mechanisms only until approved) and per-IP/per-session rate-limiting thresholds & 429 handling.
- * 4. Privacy & Delivery Policy:
- *    - Approved privacy notice text, operating entity disclosure, data retention schedule, and
- *      confirmed delivery/storage destination (replacing the current demo acknowledgement checkbox).
- * 5. Verified Success Gate:
- *    - Live UI may display a delivery confirmation only after receiving a verified 2xx success response
- *      from the authorized endpoint, and must preserve user input on network/validation failure.
+ * Pending client confirmations before public launch:
+ * - Final legal/privacy notice wording and consent copy for IBGF.
+ * - Anti-bot/rate-limit thresholds if additional abuse protection is requested.
  */

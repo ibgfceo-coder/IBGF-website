@@ -1195,10 +1195,22 @@ form .button {
   width: 100%;
 }
 
+form .button:disabled {
+  opacity: 0.72;
+  cursor: wait;
+  transform: none;
+  background: var(--red);
+}
+
 #form-status {
   font-size: 14px;
+  line-height: 1.5;
   margin-top: 14px;
   color: #edcf94;
+}
+
+#form-status.error-status {
+  color: #ffb7b1;
 }
 
 .honey {

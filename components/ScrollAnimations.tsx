@@ -41,6 +41,9 @@ export function ScrollAnimations() {
     const root = document.documentElement;
     root.classList.add("has-scroll-anim");
 
+    // Track per effect instance so React Strict Mode remounts always re-attach observers.
+    const registeredInEffect = new WeakSet<HTMLElement>();
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -51,18 +54,36 @@ export function ScrollAnimations() {
         }
       },
       {
-        threshold: 0.08,
-        rootMargin: "0px 0px -32px 0px",
+        threshold: 0.01,
+        rootMargin: "0px 0px -16px 0px",
       }
     );
+
+    const revealIfInOrAboveViewport = () => {
+      const thresholdY = window.innerHeight * 0.98;
+      document
+        .querySelectorAll<HTMLElement>("[data-reveal-init]:not([data-revealed])")
+        .forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < thresholdY) {
+            el.setAttribute("data-revealed", "true");
+            observer.unobserve(el);
+          }
+        });
+    };
 
     const registerTargets = (container: ParentNode = document) => {
       const elements = container.querySelectorAll<HTMLElement>(REVEAL_SELECTORS);
       elements.forEach((el, idx) => {
-        if (el.hasAttribute("data-reveal-init")) return;
+        if (registeredInEffect.has(el)) return;
+        registeredInEffect.add(el);
+
         el.setAttribute("data-reveal-init", "true");
 
-        // Stagger sibling grid items cleanly without long delays
+        if (el.getAttribute("data-revealed") === "true") {
+          return;
+        }
+
         const isCardOrItem =
           el.classList.contains("sport-card") ||
           el.tagName === "ARTICLE" ||
@@ -80,7 +101,7 @@ export function ScrollAnimations() {
         }
 
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.96) {
+        if (rect.top < window.innerHeight * 0.98) {
           requestAnimationFrame(() => {
             el.setAttribute("data-revealed", "true");
           });
@@ -92,7 +113,6 @@ export function ScrollAnimations() {
 
     registerTargets();
 
-    // Observe dynamic card additions inside #sport-grid (filters / expand all)
     const sportGrid = document.getElementById("sport-grid");
     const gridObserver = sportGrid
       ? new MutationObserver(() => {
@@ -112,6 +132,7 @@ export function ScrollAnimations() {
       const next =
         scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
       setScrollProgress(next);
+      revealIfInOrAboveViewport();
     };
 
     const handleScroll = () => {

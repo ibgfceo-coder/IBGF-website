@@ -5,10 +5,7 @@ import connectToDatabase from '@/server/config/db';
 import { LeadService } from '@/server/services/lead.service';
 import { logger } from '@/server/utils/logger';
 import { sendError, sendSuccess } from '@/server/utils/response';
-import {
-  LeadsQuerySchema,
-  validateEnquirySubmissionPayload,
-} from '@/server/validators/lead.validator';
+import { validateEnquirySubmissionPayload } from '@/server/validators/lead.validator';
 
 function extractClientIp(req: NextRequest): string | undefined {
   const forwardedFor = req.headers.get('x-forwarded-for');
@@ -22,6 +19,20 @@ function extractClientIp(req: NextRequest): string | undefined {
   return realIp ? realIp.slice(0, 64) : undefined;
 }
 
+function toSafeLogErrorMeta(error: unknown): {
+  errorName: string;
+  errorCode?: number;
+} {
+  if (!(error instanceof Error)) {
+    return { errorName: 'NonErrorThrown' };
+  }
+  const rawCode = (error as { code?: unknown }).code;
+  return {
+    errorName: error.name || 'Error',
+    ...(typeof rawCode === 'number' ? { errorCode: rawCode } : {}),
+  };
+}
+
 function isDatabaseConfigurationOrConnectionError(error: unknown): boolean {
   if (!(error instanceof Error)) {
     return false;
@@ -32,7 +43,10 @@ function isDatabaseConfigurationOrConnectionError(error: unknown): boolean {
   return (
     error.name === 'MongooseServerSelectionError' ||
     error.name === 'MongoNetworkError' ||
-    error.name === 'MongoServerSelectionError'
+    error.name === 'MongoNetworkTimeoutError' ||
+    error.name === 'MongoServerSelectionError' ||
+    error.name === 'MongoParseError' ||
+    error.name === 'MongoAPIError'
   );
 }
 
@@ -45,7 +59,10 @@ export class LeadController {
       const validation = validateEnquirySubmissionPayload(body);
 
       if (!validation.success) {
-        logger.warn({ errors: validation.errors }, 'Enquiry submission validation failed');
+        logger.warn(
+          { fieldKeys: Object.keys(validation.errors) },
+          'Enquiry submission validation failed',
+        );
         return sendError(
           validation.message,
           ERROR_CODES.VALIDATION_ERROR,
@@ -73,7 +90,7 @@ export class LeadController {
 
       return sendSuccess(
         result,
-        'Your enquiry has been saved. Our team will connect with you shortly.',
+        'Your enquiry has been saved.',
         status,
       );
     } catch (error: unknown) {
@@ -87,7 +104,10 @@ export class LeadController {
       }
 
       if (error instanceof mongoose.Error.ValidationError) {
-        logger.warn({ err: error.message }, 'Mongoose validation error');
+        logger.warn(
+          { fieldKeys: Object.keys(error.errors) },
+          'Mongoose validation error',
+        );
         return sendError(
           'Some submitted fields are invalid.',
           ERROR_CODES.VALIDATION_ERROR,
@@ -96,7 +116,10 @@ export class LeadController {
       }
 
       if (isDatabaseConfigurationOrConnectionError(error)) {
-        logger.error({ err: error }, 'Database unavailable during enquiry submission');
+        logger.error(
+          toSafeLogErrorMeta(error),
+          'Database unavailable during enquiry submission',
+        );
         return sendError(
           'Enquiry storage service is temporarily unavailable. Please try again shortly.',
           ERROR_CODES.SERVICE_UNAVAILABLE,
@@ -104,7 +127,10 @@ export class LeadController {
         );
       }
 
-      logger.error({ err: error }, 'Unexpected error during enquiry submission');
+      logger.error(
+        toSafeLogErrorMeta(error),
+        'Unexpected error during enquiry submission',
+      );
       return sendError(
         'Oops! Something went wrong on our end. Please try again later.',
         ERROR_CODES.UNKNOWN_ERROR,
@@ -113,48 +139,11 @@ export class LeadController {
     }
   }
 
-  async getLeads(req: NextRequest) {
-    try {
-      const query = Object.fromEntries(req.nextUrl.searchParams.entries());
-      const validation = LeadsQuerySchema.safeParse(query);
-
-      if (!validation.success) {
-        const fieldErrors: Record<string, string> = {};
-        for (const issue of validation.error.issues) {
-          const key = issue.path.join('.') || 'query';
-          if (!fieldErrors[key]) {
-            fieldErrors[key] = issue.message;
-          }
-        }
-        logger.warn({ errors: fieldErrors }, 'User details query validation failed');
-        return sendError(
-          'Please check the query parameters and try again.',
-          ERROR_CODES.VALIDATION_ERROR,
-          HTTP_STATUS.BAD_REQUEST,
-          fieldErrors,
-        );
-      }
-
-      await connectToDatabase();
-
-      const result = await this.service.getLeads(validation.data);
-      return sendSuccess(result, 'Enquiry details loaded successfully.');
-    } catch (error: unknown) {
-      if (isDatabaseConfigurationOrConnectionError(error)) {
-        logger.error({ err: error }, 'Database unavailable while fetching enquiry details');
-        return sendError(
-          'Enquiry storage service is temporarily unavailable. Please try again shortly.',
-          ERROR_CODES.SERVICE_UNAVAILABLE,
-          HTTP_STATUS.SERVICE_UNAVAILABLE,
-        );
-      }
-
-      logger.error({ err: error }, 'Unexpected error while fetching enquiry details');
-      return sendError(
-        'Oops! Something went wrong while loading enquiry details.',
-        ERROR_CODES.UNKNOWN_ERROR,
-        HTTP_STATUS.INTERNAL_SERVER_ERROR,
-      );
-    }
+  async getLeads() {
+    return sendError(
+      'Authentication is required for this endpoint.',
+      ERROR_CODES.UNAUTHORIZED,
+      HTTP_STATUS.UNAUTHORIZED,
+    );
   }
 }
