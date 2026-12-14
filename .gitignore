@@ -1,12 +1,12 @@
 # Dependencies
-/node_modules
-/.pnp
+node_modules/
+.pnp
 .pnp.*
 
 # Next.js build output
-/.next/
-/out/
-/build
+.next/
+out/
+build/
 
 # TypeScript
 *.tsbuildinfo
