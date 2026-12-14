@@ -1,4 +1,5 @@
 import { EnquiryInterestProvider } from "@/components/EnquiryInterestContext";
+import { ScrollAnimations } from "@/components/ScrollAnimations";
 import { HeroSection } from "@/components/HeroSection";
 import { ShoreStrip } from "@/components/ShoreStrip";
 import { FederationIntro } from "@/components/FederationIntro";
@@ -14,6 +15,7 @@ import { EnquirySection } from "@/components/EnquirySection";
 export default function HomePage() {
   return (
     <EnquiryInterestProvider>
+      <ScrollAnimations />
       <main id="main">
         <HeroSection />
         <ShoreStrip />

@@ -682,6 +682,7 @@ h2 {
   position: relative;
   isolation: isolate;
   color: white;
+  overflow: hidden;
 }
 
 .host > img {
@@ -2165,6 +2166,47 @@ dialog p {
   *:after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), #edcf94, var(--red));
+  transform-origin: left center;
+  z-index: 30;
+  pointer-events: none;
+}
+
+html.has-scroll-anim [data-reveal-init] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.has-scroll-anim [data-reveal-init][data-revealed="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.has-scroll-anim .sport-card[data-reveal-init][data-revealed="true"]:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-scroll-anim [data-reveal-init] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
