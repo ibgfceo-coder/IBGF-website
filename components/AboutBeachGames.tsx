@@ -3,7 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ABOUT_BEACH_GAMES, SPORTS } from "@/data/sports";
+import {
+  ABOUT_BEACH_GAMES,
+  COMPLETE_SPORTS_LIST,
+  SPORTS,
+} from "@/data/sports";
 
 interface AboutBeachGamesProps {
   isDedicatedPage?: boolean;
@@ -135,6 +139,31 @@ export function AboutBeachGames({
             Browse all {SPORTS.length} disciplines
           </Link>
         </div>
+
+        <section
+          id="complete-sports-list"
+          className="complete-sports-panel"
+          aria-labelledby="complete-sports-heading"
+        >
+          <div className="complete-sports-head">
+            <div>
+              <p className="eyebrow">REFERENCE DIRECTORY</p>
+              <h2 id="complete-sports-heading">Complete list of Sports</h2>
+            </div>
+            <p>
+              Extended reference directory ({COMPLETE_SPORTS_LIST.length}{" "}
+              entries) spanning coastal, international, multi-sport and
+              traditional categories. Inclusion here is informational and does
+              not confirm IBGF competition governance.
+            </p>
+          </div>
+
+          <ul className="complete-sports-grid">
+            {COMPLETE_SPORTS_LIST.map((sportName) => (
+              <li key={sportName}>{sportName}</li>
+            ))}
+          </ul>
+        </section>
       </div>
     </section>
   );

@@ -8,6 +8,7 @@ const REVEAL_SELECTORS = [
   "#about-beach-games .section-heading",
   "#about-beach-games .about-sport-card",
   "#about-beach-games .about-games-foot",
+  "#complete-sports-list",
   "#sports .section-heading",
   "#sports .filter-row",
   "#sports .sport-card",
