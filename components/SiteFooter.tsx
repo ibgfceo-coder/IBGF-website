@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { FOOTER_COLUMN_ONE, FOOTER_COLUMN_TWO } from "@/data/content";
 
 export function SiteFooter() {
@@ -6,7 +7,7 @@ export function SiteFooter() {
     <footer>
       <div className="wrap">
         <div className="footer-top">
-          <a className="brand" href="#" aria-label="IBGF home">
+          <Link className="brand" href="/" aria-label="IBGF home">
             <Image
               src="/images/ibgf-logo.webp"
               alt="IBGF logo"
@@ -21,7 +22,7 @@ export function SiteFooter() {
                 GAMES FEDERATION
               </small>
             </span>
-          </a>
+          </Link>
           <p>
             A world of sport.
             <br />
@@ -29,16 +30,16 @@ export function SiteFooter() {
           </p>
           <div>
             {FOOTER_COLUMN_ONE.map((link) => (
-              <a key={link.href} href={link.href}>
+              <Link key={link.href} href={link.href}>
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
           <div>
             {FOOTER_COLUMN_TWO.map((link) => (
-              <a key={link.href} href={link.href}>
+              <Link key={link.href} href={link.href}>
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

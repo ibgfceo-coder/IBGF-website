@@ -1,11 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AudioToggle } from "@/components/AudioToggle";
 import { NAV_LINKS } from "@/data/content";
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
@@ -77,7 +80,7 @@ export function SiteHeader() {
   }, [menuOpen, closeMenu, syncMobileDrawerOffset]);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 851px)");
+    const mediaQuery = window.matchMedia("(min-width: 1241px)");
     const handleChange = (e: MediaQueryListEvent) => {
       if (e.matches) {
         closeMenu(false);
@@ -90,7 +93,7 @@ export function SiteHeader() {
   return (
     <header ref={headerRef}>
       <div className="wrap nav">
-        <a className="brand" href="#" aria-label="IBGF home">
+        <Link className="brand" href="/" aria-label="IBGF home">
           <Image
             src="/images/ibgf-logo.webp"
             alt="International Beach Games Federation logo"
@@ -105,7 +108,7 @@ export function SiteHeader() {
               GAMES FEDERATION
             </small>
           </span>
-        </a>
+        </Link>
         <button
           ref={toggleRef}
           type="button"
@@ -131,23 +134,29 @@ export function SiteHeader() {
           aria-label="Main navigation"
           className={menuOpen ? "open" : undefined}
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => closeMenu(false)}
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isCurrent =
+              link.href === "/beach-festival" && pathname === "/beach-festival";
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isCurrent ? "page" : undefined}
+                className={isCurrent ? "nav-active" : undefined}
+                onClick={() => closeMenu(false)}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           <AudioToggle />
-          <a
-            href="#connect"
+          <Link
+            href="/#connect"
             className="button small"
             onClick={() => closeMenu(false)}
           >
             Join the movement
-          </a>
+          </Link>
         </nav>
       </div>
     </header>

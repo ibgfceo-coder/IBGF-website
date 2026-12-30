@@ -26,9 +26,14 @@ export function FederationIntro() {
           coastal places — creating room for athletes, local communities and a
           new generation of beach sport.
         </p>
-        <a className="text-link" href="#structure">
-          Meet the federation structure
-        </a>
+        <div className="intro-links">
+          <a className="text-link" href="#about-beach-games">
+            About Beach Games
+          </a>
+          <a className="text-link" href="#structure">
+            Meet the federation structure
+          </a>
+        </div>
       </div>
     </section>
   );

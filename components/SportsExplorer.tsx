@@ -11,17 +11,22 @@ import {
 import { DetailDialog } from "@/components/DetailDialog";
 import { useEnquiryInterest } from "@/components/EnquiryInterestContext";
 
+const INITIAL_VISIBLE_SPORTS = 3;
+
 export function SportsExplorer() {
   const [filter, setFilter] = useState<SportFilter>("all");
   const [expanded, setExpanded] = useState(false);
   const [selectedSport, setSelectedSport] = useState<SportItem | null>(null);
   const { selectInterest } = useEnquiryInterest();
 
+  const totalSportsCount = SPORTS.length;
   const filtered = SPORTS.filter(
     (sport) => filter === "all" || sport.category === filter,
   );
   const visible =
-    filter === "all" && !expanded ? filtered.slice(0, 3) : filtered;
+    filter === "all" && !expanded
+      ? filtered.slice(0, INITIAL_VISIBLE_SPORTS)
+      : filtered;
 
   return (
     <section className="sports section" id="sports">
@@ -38,7 +43,8 @@ export function SportsExplorer() {
           <p>
             From the first serve to the final whistle.
             <br />
-            Explore the sports that bring the shoreline to life.
+            Explore {totalSportsCount} disciplines that bring the shoreline to
+            life.
           </p>
         </div>
 
@@ -49,6 +55,10 @@ export function SportsExplorer() {
         >
           {SPORT_FILTERS.map((item) => {
             const isActive = filter === item.value;
+            const count =
+              item.value === "all"
+                ? totalSportsCount
+                : SPORTS.filter((s) => s.category === item.value).length;
             return (
               <button
                 key={item.value}
@@ -57,7 +67,7 @@ export function SportsExplorer() {
                 aria-pressed={isActive}
                 onClick={() => setFilter(item.value)}
               >
-                {item.label}
+                {item.label} ({count})
               </button>
             );
           })}
@@ -92,7 +102,7 @@ export function SportsExplorer() {
                   className="text-link sport-open"
                   onClick={() => setSelectedSport(sport)}
                 >
-                  Explore the sport
+                  Read more
                 </button>
               </div>
             </article>
@@ -100,17 +110,24 @@ export function SportsExplorer() {
         </div>
 
         <div className="sports-foot">
-          <p>One shoreline. Many ways to play.</p>
+          <p>
+            Showing {visible.length} of {filtered.length} disciplines — one
+            shoreline, many ways to play.
+          </p>
           <button
             type="button"
             className="text-link"
             id="all-sports"
+            aria-expanded={expanded || filter !== "all"}
+            aria-controls="sport-grid"
             onClick={() => {
               setExpanded((prev) => !prev);
               setFilter("all");
             }}
           >
-            {expanded ? "Show featured disciplines" : "Explore all disciplines"}
+            {expanded
+              ? "Show featured disciplines"
+              : `Explore all ${totalSportsCount} disciplines`}
           </button>
         </div>
       </div>
@@ -124,11 +141,19 @@ export function SportsExplorer() {
           <>
             <p className="eyebrow">DISCOVER BEACH SPORT</p>
             <h2 id="sport-dialog-title">{selectedSport.name.toUpperCase()}</h2>
-            <p>{selectedSport.detail}</p>
-            <p>
-              Programme dates, entry requirements and technical documents are
-              awaiting confirmation. This is an introduction, not an event
-              registration.
+            {selectedSport.detailParagraphs &&
+            selectedSport.detailParagraphs.length > 0 ? (
+              selectedSport.detailParagraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              ))
+            ) : (
+              <p>{selectedSport.detail}</p>
+            )}
+            <p className="dialog-disclaimer">
+              This overview introduces the discipline in general terms and does
+              not represent finalised IBGF competition regulations. Official
+              rules, entry requirements and programme dates await federation
+              confirmation.
             </p>
             <a
               className="button red"

@@ -13,47 +13,8 @@ export interface SportItem {
   readonly symbol?: string;
   readonly description: string;
   readonly detail: string;
+  readonly detailParagraphs?: ReadonlyArray<string>;
 }
-
-export interface HeroSlide {
-  readonly id: string;
-  readonly src: string;
-  readonly alt: string;
-  readonly discipline: string;
-}
-
-export const HERO_SLIDES: ReadonlyArray<HeroSlide> = [
-  {
-    id: "hero-volleyball",
-    src: "/images/hero.webp",
-    alt: "A beach volleyball on the sand beside a competition net",
-    discipline: "Beach Volleyball & Sand Sports",
-  },
-  {
-    id: "hero-lifesaving",
-    src: "/images/sports/life-saving-sports.webp",
-    alt: "Life saving sport athletes sprinting into ocean surf with rescue boards",
-    discipline: "Life Saving, Surf Ski & Ocean Racing",
-  },
-  {
-    id: "hero-water",
-    src: "/images/water-sports.webp",
-    alt: "A surfer riding an ocean wave",
-    discipline: "Surfing, Kayaking, Kite & Paddle Sports",
-  },
-  {
-    id: "hero-tennis",
-    src: "/images/sports/beach-tennis.webp",
-    alt: "Athletes playing beach tennis beside turquoise ocean waves",
-    discipline: "Beach Tennis, Handball, Cricket & Hockey",
-  },
-  {
-    id: "hero-dragon",
-    src: "/images/sports/dragon-boat-racing.webp",
-    alt: "Dragon boat crews racing across sunlit coastal water",
-    discipline: "Dragon Boat, Vaa Racing & Traditional Games",
-  },
-];
 
 export const SPORT_FILTERS: ReadonlyArray<{
   readonly value: SportFilter;
@@ -77,7 +38,11 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     description:
       "Fast rallies. Shared ambition. A game that captures the energy of the beach.",
     detail:
-      "A team sport played across a net on a sand court. Explore participation, coaching and competition enquiries through IBGF.",
+      "Beach volleyball is a team sport played by two teams of two players on a sand court divided by a net.",
+    detailParagraphs: [
+      "Beach volleyball is a team sport played by two teams of two players on a sand court divided by a net, and has featured as an Olympic discipline since 1996.",
+      "The object of the game is to send the ball over the net and ground it on the opponent’s court while preventing the opponent from doing the same. Play begins with a serve from behind the rear boundary and continues through controlled rallies until the ball touches the sand, goes out of play, or cannot be returned cleanly.",
+    ],
   },
   {
     id: "beach-football",
@@ -85,11 +50,15 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     name: "Beach Football",
     category: "sand",
     label: "SAND & TEAM",
-    image: "/images/coast.webp",
-    alt: "A palm-lined sandy beach beside the ocean",
+    image: "/images/sports/beach-football.webp",
+    alt: "Young athletes playing beach football on a sandy pitch beside the sea",
     description: "Creativity on the sand. Teamwork at its most expressive.",
     detail:
-      "Football adapted to the sand, combining technique, teamwork and a coastal setting. Event formats and participation criteria will be provided for confirmed competitions.",
+      "Beach football, also known as beach soccer, adapts association football to a sandy coastal playing surface.",
+    detailParagraphs: [
+      "Beach football, also known as beach soccer, is a coastal variant of association football played on soft sand. Built on a long tradition of informal shoreline play, the sport has grown rapidly in popularity around the world.",
+      "The shifting, irregular sand surface rewards close ball control, agility, creative improvisation and accurate shooting toward goal, giving matches a distinctive, fast-paced rhythm.",
+    ],
   },
   {
     id: "surfing-paddle-sports",
@@ -114,7 +83,11 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     alt: "Beach handball athlete leaping for an aerial shot on a sand court",
     description: "Quick decisions, aerial skill and a new rhythm on the sand.",
     detail:
-      "A beach adaptation of handball. Ask about future opportunities for teams, technical officials and event organisers.",
+      "Beach handball brings fast passing, athletic movement and creative scoring to a coastal sand court.",
+    detailParagraphs: [
+      "Beach handball is a team sport adapted from indoor handball, played on sand rather than inside a sports hall. Two teams pass and move the ball toward the opposing goal while defending their own shooting area.",
+      "Matches are typically contested in short sets with tie-break formats when scores are level, and the sand format is well known for encouraging agile teamwork and creative aerial finishes. Confirmed match formats and scoring rules follow official IBGF event regulations.",
+    ],
   },
   {
     id: "beach-tennis",
@@ -127,7 +100,11 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     description:
       "Racquet skill and fast exchanges with the shoreline as your backdrop.",
     detail:
-      "Beach tennis brings racquet competition to a sand court. Training formats and event requirements await programme confirmation.",
+      "Beach tennis blends the shoreline setting of beach volleyball with the volley speed of racquet sport.",
+    detailParagraphs: [
+      "Beach tennis merges elements of beach volleyball and tennis on a sand court divided by a raised net.",
+      "Players compete with paddles or racquets and a slightly depressurised tennis ball, producing crisp volleys, quick reflexes and energetic rallies across the shoreline. Official court dimensions and equipment standards follow confirmed event regulations.",
+    ],
   },
   {
     id: "beach-wrestling",
@@ -140,7 +117,11 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     description:
       "Balance, strength and respect in a timeless sporting contest.",
     detail:
-      "Sand-based wrestling provides a route for traditional and combat sport participation. Technical rules and eligibility will follow the approved event programme.",
+      "Beach wrestling is a competitive sand-based grappling sport built on balance, throws and positional control.",
+    detailParagraphs: [
+      "Beach wrestling is a competitive combat sport grounded in standing grappling, balance, throws and takedowns on a sand surface.",
+      "Two competitors face off in a fair physical contest to gain and maintain superior position under structured sporting rules. Weight divisions, bout durations and technical standards await confirmed IBGF competition regulations.",
+    ],
   },
   {
     id: "beach-kabaddi",
@@ -152,7 +133,11 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     alt: "Athletes competing in beach kabaddi on golden coastal sand",
     description: "A traditional team game, reimagined for the shoreline.",
     detail:
-      "A beach adaptation of kabaddi connecting traditional sporting culture with sand-based competition.",
+      "Beach kabaddi adapts the high-energy contact team sport of kabaddi to a sandy coastal court.",
+    detailParagraphs: [
+      "Beach kabaddi brings the traditional contact team sport of kabaddi to a sand court. On offence, a single raider enters the opposing half to tag defenders and return safely across the centre line without being tackled.",
+      "Defending teams earn points by coordinating stops and tackles, combining agility, breath control and team tactics. Team sizes and beach-specific scoring formats are confirmed separately under IBGF competition rules.",
+    ],
   },
   {
     id: "beach-archery",
@@ -164,7 +149,11 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     alt: "Archer drawing a competition recurve bow toward coastal beach targets",
     description: "Focus and precision in a distinctive coastal setting.",
     detail:
-      "Archery features in the supplied federation sport information. Any coastal programme requires a suitable venue, technical oversight and appropriate safety arrangements.",
+      "Beach archery brings calm focus, consistent form and target accuracy to a coastal venue.",
+    detailParagraphs: [
+      "Beach archery adapts target archery to an open coastal environment where athletes align posture, eye dominance and a smooth, repeatable release for consistent arrow flight.",
+      "Any coastal archery programme requires a designated range, qualified technical oversight and strict safety zones aligned with confirmed event regulations.",
+    ],
   },
   {
     id: "beach-cricket",
@@ -176,7 +165,11 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     alt: "Beach cricket batter swinging on a sandy pitch beside turquoise water",
     description: "A familiar team game with a fresh coastal character.",
     detail:
-      "A beach adaptation of cricket for community and competitive programmes, with formats to be confirmed for each event.",
+      "Beach cricket adapts the bat-and-ball format of cricket for energetic shoreline competition.",
+    detailParagraphs: [
+      "Beach cricket brings bat-and-ball competition to the sand, with teams taking turns to bat and score runs while the opposing side bowls and fields around the shoreline.",
+      "Because soft sand changes bounce, running speed and fielding angles, team sizes, pitch lengths and innings formats are confirmed specifically for each beach event rather than following grass-field dimensions.",
+    ],
   },
   {
     id: "beach-rugby",
@@ -188,7 +181,11 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     alt: "Beach rugby players sprinting and passing across a sand pitch",
     description: "Team spirit and open play meet the challenge of the sand.",
     detail:
-      "Beach rugby appears in the existing IBGF sports offering. Details of future activities require programme confirmation.",
+      "Beach rugby adapts rugby’s teamwork, passing and open running play to a compact sand pitch.",
+    detailParagraphs: [
+      "Beach rugby translates the team spirit, handling skill and open running play of rugby onto a coastal sand pitch.",
+      "Soft sand encourages quick ball movement, compact team coordination and high-tempo phases that differ from traditional grass-field codes. Specific match formats and contact rules await confirmed IBGF competition regulations.",
+    ],
   },
   {
     id: "beach-basketball",
@@ -461,4 +458,63 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     detail:
       "Yoga programmes support athlete wellbeing, community participation and coastal wellness gatherings across beaches, riversides and open grounds.",
   },
+  {
+    id: "kurash",
+    indexLabel: "32",
+    name: "Kurash",
+    category: "traditional",
+    label: "TRADITIONAL & COMBAT",
+    image: "/images/sports/kurash.webp",
+    alt: "Two Kurash athletes competing in traditional upright jacket wrestling",
+    description:
+      "Upright traditional jacket wrestling built on balance, technique and respect.",
+    detail:
+      "Kurash is a traditional upright wrestling discipline with deep roots in Central Asian sporting heritage.",
+    detailParagraphs: [
+      "Kurash is a traditional upright jacket-wrestling discipline with a long sporting heritage rooted in Central Asia and practised internationally today.",
+      "Athletes compete standing, aiming for clean throws through balance, leverage and mutual respect. Any coastal or festival competition format is subject to confirmed IBGF event rules.",
+    ],
+  },
+  {
+    id: "bodybuilding-competitions",
+    indexLabel: "33",
+    name: "Bodybuilding Competitions",
+    category: "traditional",
+    label: "STRENGTH & PHYSIQUE",
+    image: "/images/sports/bodybuilding-competitions.webp",
+    alt: "Athletes presenting physique conditioning on stage at a bodybuilding competition",
+    description:
+      "Athletic conditioning, symmetry and stage presentation in a beach festival setting.",
+    detail:
+      "Bodybuilding competitions showcase athletic physique conditioning and strength training alongside beach festival events.",
+    detailParagraphs: [
+      "Bodybuilding competitions bring physique conditioning, athletic symmetry and stage presentation into a vibrant beach festival environment.",
+      "Sand training and coastal conditioning add a distinctive backdrop to festival showcases. Official competition categories, judging criteria and entry standards await federation confirmation.",
+    ],
+  },
 ];
+
+/**
+ * Ordered IDs of the 11 detailed sports featured in the visible "About Beach Games"
+ * section, derived directly from the shared SPORTS dataset to prevent duplicate copy.
+ */
+export const ABOUT_BEACH_GAME_IDS: ReadonlyArray<string> = [
+  "beach-volleyball",
+  "beach-football",
+  "beach-handball",
+  "beach-rugby",
+  "beach-tennis",
+  "beach-kabaddi",
+  "beach-wrestling",
+  "beach-archery",
+  "beach-cricket",
+  "kurash",
+  "bodybuilding-competitions",
+];
+
+const SPORTS_BY_ID = new Map(SPORTS.map((sport) => [sport.id, sport]));
+
+export const ABOUT_BEACH_GAMES: ReadonlyArray<SportItem> =
+  ABOUT_BEACH_GAME_IDS.map((id) => SPORTS_BY_ID.get(id)).filter(
+    (sport): sport is SportItem => Boolean(sport),
+  );

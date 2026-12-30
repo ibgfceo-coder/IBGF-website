@@ -5,6 +5,9 @@ import { useEffect, useState } from "react";
 const REVEAL_SELECTORS = [
   ".shore-strip > .wrap",
   "#federation > div",
+  "#about-beach-games .section-heading",
+  "#about-beach-games .about-sport-card",
+  "#about-beach-games .about-games-foot",
   "#sports .section-heading",
   "#sports .filter-row",
   "#sports .sport-card",
@@ -13,6 +16,10 @@ const REVEAL_SELECTORS = [
   "#games .host-panel",
   "#games .host-panel > div",
   ".games-note",
+  "#beach-festival .section-heading",
+  "#beach-festival .festival-notice",
+  "#beach-festival .festival-card",
+  "#beach-festival .festival-foot",
   "#business .section-heading",
   "#business .business-layout",
   "#business .business-note",
@@ -115,14 +122,19 @@ export function ScrollAnimations() {
     registerTargets();
 
     const sportGrid = document.getElementById("sport-grid");
-    const gridObserver = sportGrid
-      ? new MutationObserver(() => {
-          registerTargets(document);
-        })
-      : null;
+    const festivalGrid = document.getElementById("festival-grid");
+    const gridObserver =
+      sportGrid || festivalGrid
+        ? new MutationObserver(() => {
+            registerTargets(document);
+          })
+        : null;
 
     if (sportGrid && gridObserver) {
       gridObserver.observe(sportGrid, { childList: true });
+    }
+    if (festivalGrid && gridObserver) {
+      gridObserver.observe(festivalGrid, { childList: true });
     }
 
     let rafId = 0;

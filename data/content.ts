@@ -83,20 +83,23 @@ export const FAQS = [
 ] as const;
 
 export const NAV_LINKS = [
-  { href: "#federation", label: "The federation" },
-  { href: "#sports", label: "Beach sports" },
-  { href: "#games", label: "Games & hosting" },
-  { href: "#business", label: "Business hub" },
+  { href: "/#federation", label: "About" },
+  { href: "/#sports", label: "Beach sports" },
+  { href: "/#games", label: "Games & hosting" },
+  { href: "/beach-festival", label: "Beach Festival" },
+  { href: "/#business", label: "Business hub" },
 ] as const;
 
 export const FOOTER_COLUMN_ONE = [
-  { href: "#federation", label: "The federation" },
-  { href: "#sports", label: "Beach sports" },
-  { href: "#games", label: "Games & hosting" },
+  { href: "/#federation", label: "About IBGF" },
+  { href: "/#about-beach-games", label: "About Beach Games" },
+  { href: "/#sports", label: "Beach sports" },
+  { href: "/#games", label: "Games & hosting" },
 ] as const;
 
 export const FOOTER_COLUMN_TWO = [
-  { href: "#business", label: "Business hub" },
-  { href: "#structure", label: "Member network" },
-  { href: "#connect", label: "Connect with us" },
+  { href: "/beach-festival", label: "Beach Festival" },
+  { href: "/#business", label: "Business hub" },
+  { href: "/#structure", label: "Member network" },
+  { href: "/#connect", label: "Connect with us" },
 ] as const;

@@ -1,0 +1,113 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { ABOUT_BEACH_GAMES, SPORTS } from "@/data/sports";
+
+export function AboutBeachGames() {
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+
+  const toggleSport = (id: string) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  return (
+    <section
+      id="about-beach-games"
+      className="about-games section"
+      aria-labelledby="about-beach-games-heading"
+    >
+      <div className="wrap">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">ABOUT BEACH GAMES</p>
+            <h2 id="about-beach-games-heading">
+              THE SPORTS BEHIND
+              <br />
+              <span>THE SHORELINE.</span>
+            </h2>
+          </div>
+          <p>
+            Explore {ABOUT_BEACH_GAMES.length} featured disciplines drawn from
+            the supplied beach-games overview, introducing how each sport adapts
+            to coastal sand and festival settings.
+          </p>
+        </div>
+
+        <div className="about-games-grid">
+          {ABOUT_BEACH_GAMES.map((sport, index) => {
+            const paragraphs =
+              sport.detailParagraphs && sport.detailParagraphs.length > 0
+                ? sport.detailParagraphs
+                : [sport.detail];
+            const previewParagraph = paragraphs[0] ?? sport.description;
+            const extraParagraphs = paragraphs.slice(1);
+            const hasMore = extraParagraphs.length > 0;
+            const isExpanded = Boolean(expandedIds[sport.id]);
+            const extraRegionId = `about-sport-extra-${sport.id}`;
+
+            return (
+              <article key={sport.id} className="about-sport-card">
+                <div className="about-sport-media">
+                  {sport.image ? (
+                    <Image
+                      src={sport.image}
+                      alt={sport.alt ?? sport.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 48vw"
+                    />
+                  ) : null}
+                  <span className="about-sport-num">
+                    {String(index + 1).padStart(2, "0")} /{" "}
+                    {String(ABOUT_BEACH_GAMES.length).padStart(2, "0")}
+                  </span>
+                  <span className="about-sport-tag">{sport.label}</span>
+                </div>
+
+                <div className="about-sport-body">
+                  <h3>{sport.name}</h3>
+                  <p className="about-sport-preview">{previewParagraph}</p>
+
+                  {hasMore && isExpanded ? (
+                    <div id={extraRegionId} className="about-sport-more">
+                      {extraParagraphs.map((paragraph) => (
+                        <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                      ))}
+                      <p className="about-sport-note">
+                        General discipline overview only; finalised IBGF
+                        competition regulations, event formats and entry
+                        criteria await federation confirmation.
+                      </p>
+                    </div>
+                  ) : null}
+
+                  {hasMore ? (
+                    <button
+                      type="button"
+                      className="text-link about-read-more"
+                      aria-expanded={isExpanded}
+                      aria-controls={extraRegionId}
+                      onClick={() => toggleSport(sport.id)}
+                    >
+                      {isExpanded ? "Show less" : "Read more"}
+                    </button>
+                  ) : null}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="about-games-foot">
+          <p>
+            General discipline overviews — official IBGF technical rules and
+            competition formats await federation confirmation.
+          </p>
+          <a className="text-link" href="#sports">
+            Browse all {SPORTS.length} disciplines
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

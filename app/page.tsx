@@ -4,6 +4,7 @@ import { ScrollAnimations } from "@/components/ScrollAnimations";
 import { HeroSection } from "@/components/HeroSection";
 import { ShoreStrip } from "@/components/ShoreStrip";
 import { FederationIntro } from "@/components/FederationIntro";
+import { AboutBeachGames } from "@/components/AboutBeachGames";
 import { SportsExplorer } from "@/components/SportsExplorer";
 import { HostSection } from "@/components/HostSection";
 import { GamesCalendarStrip } from "@/components/GamesCalendarStrip";
@@ -22,6 +23,7 @@ export default function HomePage() {
         <HeroSection />
         <ShoreStrip />
         <FederationIntro />
+        <AboutBeachGames />
         <SportsExplorer />
         <HostSection />
         <GamesCalendarStrip />

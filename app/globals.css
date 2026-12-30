@@ -2563,3 +2563,803 @@ body.menu-open .snow-toggle {
     font-size: 11px;
   }
 }
+
+
+/* Larger, bolder header typography with earlier mobile-menu breakpoint (<= 1240px) */
+html {
+  scroll-padding-top: 124px;
+}
+
+header .wrap {
+  width: min(1320px, calc(100% - 64px));
+}
+
+header .nav {
+  height: 118px;
+  gap: 20px;
+}
+
+header .brand {
+  gap: 12px;
+}
+
+header .brand img {
+  width: 88px;
+  height: 78px;
+  object-fit: contain;
+}
+
+header .brand > span {
+  font-family: var(--font-outfit), Arial, sans-serif;
+  font-weight: 800;
+  font-size: 42px;
+  line-height: 0.96;
+  letter-spacing: -1px;
+}
+
+header .brand small {
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1.3;
+  letter-spacing: 0.7px;
+  margin-top: 4px;
+}
+
+header nav {
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  gap: 22px;
+}
+
+header nav > a:not(.button) {
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+header nav .audio-toggle {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+header nav .button.small {
+  padding: 13px 18px;
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 1240px) {
+  html {
+    scroll-padding-top: 108px;
+  }
+
+  header .wrap {
+    width: min(1280px, calc(100% - 48px));
+  }
+
+  header .nav {
+    height: 102px;
+  }
+
+  header .brand img {
+    width: 78px;
+    height: 69px;
+  }
+
+  header .brand > span {
+    font-size: 38px;
+    font-weight: 800;
+  }
+
+  header .brand small {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: 0.6px;
+  }
+
+  header .menu-toggle {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  header nav {
+    display: none;
+    position: fixed;
+    top: var(--mobile-nav-top, 102px);
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    padding: 32px 28px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 18px;
+    font-size: 18px;
+    font-weight: 700;
+    overflow: auto;
+    z-index: 25;
+  }
+
+  header nav.open {
+    display: flex;
+  }
+
+  header nav > a:not(.button) {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 10px 0;
+  }
+
+  header nav .audio-toggle {
+    align-self: flex-start;
+    font-size: 13px;
+    padding: 10px 16px;
+  }
+
+  header nav .button.small {
+    font-size: 15px;
+    font-weight: 700;
+    padding: 15px 20px;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 96px;
+  }
+
+  header .wrap {
+    width: calc(100% - 32px);
+  }
+
+  header .nav {
+    height: 90px;
+    gap: 10px;
+  }
+
+  header .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  header .brand img {
+    width: 60px;
+    height: 53px;
+  }
+
+  header .brand > span {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 0.96;
+  }
+
+  header .brand small {
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.35px;
+    margin-top: 3px;
+  }
+
+  header .menu-toggle {
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  header nav {
+    top: var(--mobile-nav-top, 90px);
+    padding: 28px 20px;
+  }
+}
+
+/* Federation intro quick links */
+.intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 10px;
+}
+
+.intro-links .text-link {
+  margin-top: 0;
+}
+
+/* Visible About Beach Games section */
+.about-games {
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+
+.about-games h2 span {
+  color: var(--teal);
+}
+
+.about-games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.about-sport-card {
+  background: var(--sand);
+  border: 1px solid #e2e4de;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-sport-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.about-sport-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.about-sport-card:hover .about-sport-media img {
+  transform: scale(1.03);
+}
+
+.about-sport-media::after {
+  content: "";
+  position: absolute;
+  inset: 42% 0 0;
+  background: linear-gradient(transparent, rgba(5, 37, 43, 0.78));
+  pointer-events: none;
+}
+
+.about-sport-num {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 1;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(9, 47, 58, 0.72);
+}
+
+.about-sport-tag {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  z-index: 1;
+  color: #edcf94;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.about-sport-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+}
+
+.about-sport-body h3 {
+  margin: 0;
+  font-family: var(--font-outfit), Arial, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.about-sport-preview {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.about-sport-more {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.about-sport-more p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.about-sport-note {
+  font-size: 12.5px !important;
+  color: var(--ink) !important;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+.about-read-more {
+  margin-top: auto;
+}
+
+.about-games-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-top: 28px;
+}
+
+.about-games-foot p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .about-games-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .about-sport-body {
+    padding: 18px 18px 20px;
+  }
+
+  .about-sport-body h3 {
+    font-size: 23px;
+  }
+
+  .about-games-foot {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .intro-links {
+    justify-content: center;
+  }
+}
+
+/* 15-slide Hero Sport Slideshow control bar */
+.hero-slider-bar {
+  width: 100%;
+  margin-top: 28px;
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(9, 47, 58, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.hero-slide-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hero-slide-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(245, 248, 246, 0.84);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-slide-name {
+  font-family: var(--font-outfit), Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  line-height: 1.15;
+  color: #edcf94;
+}
+
+.hero-slide-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.hero-slide-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.hero-ctrl-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #edcf94;
+}
+
+.hero-ctrl-btn[aria-pressed="true"] {
+  background: rgba(237, 207, 148, 0.22);
+  border-color: #edcf94;
+  color: #edcf94;
+}
+
+.hero-ctrl-btn:disabled {
+  opacity: 0.72;
+  cursor: default;
+}
+
+.hero-slider-bar .hero-spotlight-dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-left: 0;
+}
+
+.hero-slider-bar .hero-spotlight-dots button {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.hero-slider-bar .hero-spotlight-dots button[aria-current="true"] {
+  background: #edcf94;
+  transform: scale(1.28);
+}
+
+/* Active nav highlight for dedicated subpages */
+nav > a.nav-active {
+  border-bottom-color: var(--red);
+  font-weight: 700;
+}
+
+/* Beach Festival dedicated page & 16:9 preview cards */
+.festival {
+  background: var(--sand);
+  border-bottom: 1px solid var(--line);
+}
+
+.festival-page {
+  padding-top: 44px;
+  min-height: calc(100svh - 118px);
+}
+
+.festival-page-crumb {
+  margin-bottom: 24px;
+}
+
+.festival-page-title {
+  font-family: var(--font-outfit), "Arial Narrow", Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(36px, 4vw, 56px);
+  letter-spacing: -1.6px;
+  line-height: 1.02;
+  margin-bottom: 0;
+  max-width: none;
+  color: var(--ink);
+}
+
+.festival-page-title > span,
+.festival h2 span {
+  color: var(--teal);
+  font-size: 1em;
+  letter-spacing: inherit;
+  white-space: normal;
+}
+
+.festival-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 16px;
+  margin-bottom: 26px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.festival-notice p {
+  margin: 0;
+}
+
+.festival-notice strong {
+  color: var(--ink);
+}
+
+.festival-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.festival-card {
+  background: #fff;
+  border: 1px solid #e2e4de;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.festival-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--teal);
+}
+
+.festival-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.festival-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.festival-card:hover .festival-preview img {
+  transform: scale(1.04);
+}
+
+.festival-preview-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 30, 37, 0.45) 0%,
+    rgba(4, 30, 37, 0.12) 45%,
+    rgba(4, 30, 37, 0.65) 100%
+  );
+  pointer-events: none;
+}
+
+.festival-preview-index {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 1;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.festival-preview-group {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(9, 47, 58, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #edcf94;
+}
+
+.festival-play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(220, 46, 60, 0.94);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(4, 30, 37, 0.35);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.festival-preview:hover .festival-play-badge {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--red);
+}
+
+.festival-card-content {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.festival-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.festival-card h3 {
+  margin: 0;
+  font-family: var(--font-outfit), Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.2px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.festival-channel {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.festival-channel strong {
+  color: var(--ink);
+}
+
+.festival-card-actions {
+  padding-top: 12px;
+  border-top: 1px solid #ecefe9;
+}
+
+.festival-watch-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.festival-watch-link:hover {
+  background: var(--red);
+}
+
+.festival-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 26px;
+}
+
+.festival-foot p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.dialog-disclaimer {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--sand);
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 980px) {
+  .festival-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-slider-bar {
+    padding: 12px 14px;
+    margin-top: 20px;
+    margin-bottom: 18px;
+  }
+
+  .hero-slide-name {
+    font-size: 19px;
+  }
+
+  .hero-slide-controls {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .hero-slider-bar .hero-spotlight-dots {
+    justify-content: flex-start;
+  }
+
+  .festival-page {
+    padding-top: 28px;
+  }
+
+  .festival-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .festival-card-content {
+    padding: 16px;
+  }
+
+  .festival-foot {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
