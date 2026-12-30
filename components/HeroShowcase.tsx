@@ -14,9 +14,7 @@ export function HeroShowcase({ children, footer }: HeroShowcaseProps) {
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reducedMotion.matches || paused) {
       return;
     }

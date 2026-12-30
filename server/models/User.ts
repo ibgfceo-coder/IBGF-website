@@ -1,11 +1,11 @@
-import mongoose, { Schema, type Document, type Model } from 'mongoose';
-import { INTEREST_OPTIONS, type InterestOption } from '@/data/content';
+import mongoose, { Schema, type Document, type Model } from "mongoose";
+import { INTEREST_OPTIONS, type InterestOption } from "@/data/content";
 import {
   DEFAULT_TIMEZONE,
   ENQUIRY_FIELD_LIMITS,
   USER_STATUSES,
   type UserStatus,
-} from '@/server/config/constants';
+} from "@/server/config/constants";
 
 export interface IUser extends Document {
   name: string;
@@ -63,12 +63,12 @@ const UserSchema = new Schema<IUser>(
     status: {
       type: String,
       enum: USER_STATUSES,
-      default: 'ACTIVE',
+      default: "ACTIVE",
     },
   },
   {
     timestamps: true,
-    autoIndex: process.env.NODE_ENV !== 'production',
+    autoIndex: process.env.NODE_ENV !== "production",
   },
 );
 
@@ -77,6 +77,6 @@ UserSchema.index({ country: 1 });
 UserSchema.index({ latestInterest: 1 }, { sparse: true });
 
 const User: Model<IUser> =
-  mongoose.models.User || mongoose.model<IUser>('User', UserSchema);
+  mongoose.models.User || mongoose.model<IUser>("User", UserSchema);
 
 export default User;

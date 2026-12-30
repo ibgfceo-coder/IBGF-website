@@ -44,7 +44,7 @@ export function SiteFooter() {
         </div>
         <div className="footer-bottom">
           <span>© 2026 International Beach Games Federation</span>
-          <span>Website design concept · Client review edition</span>
+          <span>A world of sport · One shared shore</span>
           <a href="#main">Back to top</a>
         </div>
       </div>

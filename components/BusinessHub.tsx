@@ -1,26 +1,21 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import {
-  BUSINESS_PATHWAYS,
-  type BusinessPathway,
-} from "@/data/business";
+import { BUSINESS_PATHWAYS, type BusinessPathway } from "@/data/business";
 import { DetailDialog } from "@/components/DetailDialog";
 import { useEnquiryInterest } from "@/components/EnquiryInterestContext";
 
 export function BusinessHub() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [dialogPathway, setDialogPathway] = useState<BusinessPathway | null>(
-    null
+    null,
   );
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const { selectInterest } = useEnquiryInterest();
 
   const activePathway = BUSINESS_PATHWAYS[activeIndex];
 
-  const handleTabKeyDown = (
-    e: KeyboardEvent<HTMLDivElement>
-  ) => {
+  const handleTabKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const activeEl = document.activeElement;
     const currentIndex = tabRefs.current.findIndex((el) => el === activeEl);
     if (currentIndex === -1) return;

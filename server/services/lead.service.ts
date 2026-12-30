@@ -1,21 +1,21 @@
-import type { InterestOption } from '@/data/content';
+import type { InterestOption } from "@/data/content";
 import {
   type CreateBusinessInfoInput,
   type CreateCampaignInput,
   type CreateUserInput,
   type LeadRepository,
   type PopulatedLeadRecord,
-} from '@/server/repositories/lead.repository';
-import { logger } from '@/server/utils/logger';
-import { getDateRangeBounds } from '@/server/utils/timezone';
+} from "@/server/repositories/lead.repository";
+import { logger } from "@/server/utils/logger";
+import { getDateRangeBounds } from "@/server/utils/timezone";
 import type {
   LeadsQueryInput,
   NormalizedEnquirySubmission,
-} from '@/server/validators/lead.validator';
+} from "@/server/validators/lead.validator";
 
 export interface SubmitLeadResult {
   ignored: boolean;
-  userStatus?: 'new' | 'existing';
+  userStatus?: "new" | "existing";
   businessInfoId?: string;
   userId?: string;
 }
@@ -29,7 +29,7 @@ export interface PaginatedLeadsResult {
     totalPages: number;
   };
   filters: {
-    range: LeadsQueryInput['range'];
+    range: LeadsQueryInput["range"];
     timezone: string;
     startDate: string;
     endDate: string;
@@ -46,7 +46,7 @@ export class LeadService {
     userAgent?: string,
   ): Promise<SubmitLeadResult> {
     if (data.honeypotTriggered) {
-      logger.info('Honeypot triggered; skipping enquiry persistence');
+      logger.info("Honeypot triggered; skipping enquiry persistence");
       return {
         ignored: true,
       };
@@ -104,7 +104,7 @@ export class LeadService {
         userStatus: result.userStatus,
         businessInfoId: String(result.businessInfo._id),
       },
-      'IBGF enquiry submission persisted',
+      "IBGF enquiry submission persisted",
     );
 
     return {
@@ -131,7 +131,7 @@ export class LeadService {
         start: start.toISOString(),
         end: end.toISOString(),
       },
-      'Fetching IBGF enquiry leads',
+      "Fetching IBGF enquiry leads",
     );
 
     const { data, total } = await this.repository.findLeadsPaginated({

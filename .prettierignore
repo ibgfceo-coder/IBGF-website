@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+package-lock.json
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Generated / managed files
+*.tsbuildinfo
+next-env.d.ts
+AGENTS.md
+
+# Environment files
+.env
+.env*.local
+
+# Binary / static asset directories
+fonts/
+public/
+
+# Authoritative prototype reference folder
+ibgf-website 2/

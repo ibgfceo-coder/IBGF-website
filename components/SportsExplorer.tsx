@@ -18,7 +18,7 @@ export function SportsExplorer() {
   const { selectInterest } = useEnquiryInterest();
 
   const filtered = SPORTS.filter(
-    (sport) => filter === "all" || sport.category === filter
+    (sport) => filter === "all" || sport.category === filter,
   );
   const visible =
     filter === "all" && !expanded ? filtered.slice(0, 3) : filtered;

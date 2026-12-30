@@ -12,26 +12,26 @@ export const HTTP_STATUS = {
 } as const;
 
 export const ERROR_CODES = {
-  UNAUTHORIZED: 'UNAUTHORIZED',
-  VALIDATION_ERROR: 'VALIDATION_ERROR',
-  DATABASE_ERROR: 'DATABASE_ERROR',
-  IDENTITY_CONFLICT: 'IDENTITY_CONFLICT',
-  SERVICE_UNAVAILABLE: 'SERVICE_UNAVAILABLE',
-  UNKNOWN_ERROR: 'UNKNOWN_ERROR',
+  UNAUTHORIZED: "UNAUTHORIZED",
+  VALIDATION_ERROR: "VALIDATION_ERROR",
+  DATABASE_ERROR: "DATABASE_ERROR",
+  IDENTITY_CONFLICT: "IDENTITY_CONFLICT",
+  SERVICE_UNAVAILABLE: "SERVICE_UNAVAILABLE",
+  UNKNOWN_ERROR: "UNKNOWN_ERROR",
 } as const;
 
-export const USER_STATUSES = ['ACTIVE', 'DELETED', 'ONHOLD'] as const;
+export const USER_STATUSES = ["ACTIVE", "DELETED", "ONHOLD"] as const;
 export type UserStatus = (typeof USER_STATUSES)[number];
 
-export const DEFAULT_TIMEZONE = 'Asia/Kolkata';
-export const DEFAULT_ROUTE = '/';
+export const DEFAULT_TIMEZONE = "Asia/Kolkata";
+export const DEFAULT_ROUTE = "/";
 
 export const UTM_KEYS = [
-  'utm_source',
-  'utm_medium',
-  'utm_campaign',
-  'utm_content',
-  'utm_term',
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
 ] as const;
 
 export type UtmKey = (typeof UTM_KEYS)[number];

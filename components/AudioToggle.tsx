@@ -47,9 +47,7 @@ export function AudioToggle() {
         className="audio-toggle"
         aria-pressed={playing}
         aria-label={
-          playing
-            ? "Mute peaceful beach music"
-            : "Play peaceful beach music"
+          playing ? "Mute peaceful beach music" : "Play peaceful beach music"
         }
         onClick={() => void handleToggle()}
       >

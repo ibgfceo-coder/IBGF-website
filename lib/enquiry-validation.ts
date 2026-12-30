@@ -56,7 +56,7 @@ export function isValidInterestOption(value: string): value is InterestOption {
  */
 export function validateEnquiryField(
   field: ValidatedFieldId,
-  values: EnquiryFormValues
+  values: EnquiryFormValues,
 ): string {
   switch (field) {
     case "consent":
@@ -138,7 +138,9 @@ export function validateAllEnquiryFields(values: EnquiryFormValues): {
   return { errors, firstInvalidField };
 }
 
-export function trimEnquiryValues(values: EnquiryFormValues): EnquiryFormValues {
+export function trimEnquiryValues(
+  values: EnquiryFormValues,
+): EnquiryFormValues {
   return {
     ...values,
     name: values.name.trim(),

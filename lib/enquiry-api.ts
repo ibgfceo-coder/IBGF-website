@@ -65,7 +65,7 @@ function getBrowserTimezone(): string | undefined {
 
 export function buildSignupPayload(
   values: EnquiryFormValues,
-  attributionParams: ApprovedUtmParams | null
+  attributionParams: ApprovedUtmParams | null,
 ): SignupRequestPayload {
   const trimmed = trimEnquiryValues(values);
   const route =
@@ -169,7 +169,7 @@ function isAbortError(error: unknown, signal: AbortSignal): boolean {
  */
 export async function submitEnquiry(
   values: EnquiryFormValues,
-  attributionParams: ApprovedUtmParams | null
+  attributionParams: ApprovedUtmParams | null,
 ): Promise<SubmitEnquiryResult> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
@@ -195,18 +195,14 @@ export async function submitEnquiry(
       return { kind: "failure" };
     }
 
-    if (
-      (response.status === 200 || response.status === 201) &&
-      response.ok
-    ) {
+    if ((response.status === 200 || response.status === 201) && response.ok) {
       return isVerifiedSavedResponse(json)
         ? { kind: "saved" }
         : { kind: "failure" };
     }
 
     if (response.status === 400) {
-      const { fieldErrors, firstInvalidField } =
-        extractMappedFieldErrors(json);
+      const { fieldErrors, firstInvalidField } = extractMappedFieldErrors(json);
       if (Object.keys(fieldErrors).length > 0) {
         return {
           kind: "validation_error",

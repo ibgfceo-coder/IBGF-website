@@ -37,7 +37,7 @@ type StatusTone = "idle" | "pending" | "success" | "error";
 
 export function EnquiryForm() {
   const [values, setValues] = useState<EnquiryFormValues>(
-    INITIAL_ENQUIRY_VALUES
+    INITIAL_ENQUIRY_VALUES,
   );
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [validatedFields, setValidatedFields] = useState<
@@ -95,7 +95,7 @@ export function EnquiryForm() {
 
   const updateField = <K extends keyof EnquiryFormValues>(
     field: K,
-    value: EnquiryFormValues[K]
+    value: EnquiryFormValues[K],
   ) => {
     const nextValues = { ...values, [field]: value };
     setValues(nextValues);
@@ -182,7 +182,7 @@ export function EnquiryForm() {
       setStatusMessage(
         result.kind === "timeout"
           ? STATUS_TIMEOUT_MESSAGE
-          : STATUS_FAILURE_MESSAGE
+          : STATUS_FAILURE_MESSAGE,
       );
     } finally {
       submittingRef.current = false;
@@ -191,7 +191,7 @@ export function EnquiryForm() {
   };
 
   const getAriaInvalid = (
-    field: ValidatedFieldId
+    field: ValidatedFieldId,
   ): "true" | "false" | undefined => {
     if (!validatedFields[field]) return undefined;
     return errors[field] ? "true" : "false";
@@ -204,7 +204,7 @@ export function EnquiryForm() {
       aria-busy={isSubmitting}
       onSubmit={handleSubmit}
     >
-      <p className="demo-note">{FORM_NOTICE_MESSAGE}</p>
+      <p className="form-note">{FORM_NOTICE_MESSAGE}</p>
 
       <div className="form-row">
         <div className="field">
@@ -303,7 +303,7 @@ export function EnquiryForm() {
           onChange={(e) =>
             updateField(
               "interest",
-              e.target.value as EnquiryFormValues["interest"]
+              e.target.value as EnquiryFormValues["interest"],
             )
           }
         >

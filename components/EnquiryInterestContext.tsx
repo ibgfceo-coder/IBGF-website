@@ -20,7 +20,7 @@ interface SelectInterestOptions {
 interface EnquiryInterestContextValue {
   selectInterest: (
     interest: InterestOption,
-    options?: SelectInterestOptions
+    options?: SelectInterestOptions,
   ) => void;
   registerInterestHandler: (handler: InterestHandler | null) => void;
   registerNameInput: (input: HTMLInputElement | null) => void;
@@ -37,7 +37,7 @@ export function EnquiryInterestProvider({ children }: { children: ReactNode }) {
     (handler: InterestHandler | null) => {
       interestHandlerRef.current = handler;
     },
-    []
+    [],
   );
 
   const registerNameInput = useCallback((input: HTMLInputElement | null) => {
@@ -61,7 +61,7 @@ export function EnquiryInterestProvider({ children }: { children: ReactNode }) {
         nameInputRef.current?.focus({ preventScroll: true });
       }
     },
-    []
+    [],
   );
 
   const value = useMemo<EnquiryInterestContextValue>(
@@ -70,7 +70,7 @@ export function EnquiryInterestProvider({ children }: { children: ReactNode }) {
       registerInterestHandler,
       registerNameInput,
     }),
-    [selectInterest, registerInterestHandler, registerNameInput]
+    [selectInterest, registerInterestHandler, registerNameInput],
   );
 
   return (
@@ -84,7 +84,7 @@ export function useEnquiryInterest(): EnquiryInterestContextValue {
   const context = useContext(EnquiryInterestContext);
   if (!context) {
     throw new Error(
-      "useEnquiryInterest must be used within an EnquiryInterestProvider."
+      "useEnquiryInterest must be used within an EnquiryInterestProvider.",
     );
   }
   return context;

@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { INTEREST_OPTIONS, type InterestOption } from '@/data/content';
+import { z } from "zod";
+import { INTEREST_OPTIONS, type InterestOption } from "@/data/content";
 import {
   trimEnquiryValues,
   validateAllEnquiryFields,
   type EnquiryFormValues,
-} from '@/lib/enquiry-validation';
+} from "@/lib/enquiry-validation";
 import {
   DEFAULT_ROUTE,
   DEFAULT_TIMEZONE,
@@ -12,13 +12,13 @@ import {
   UTM_MAX_VALUE_LENGTH,
   type UtmKey,
   type UtmParams,
-} from '@/server/config/constants';
+} from "@/server/config/constants";
 import {
   getDateRangeBounds,
   isValidDateInput,
   isValidTimeZone,
   type DateRangePreset,
-} from '@/server/utils/timezone';
+} from "@/server/utils/timezone";
 
 const UtmOptionalString = z
   .string()
@@ -67,7 +67,7 @@ const CommonEnquiryMetaSchema = z.object({
     .string()
     .max(500)
     .nullish()
-    .transform((val) => val ?? ''),
+    .transform((val) => val ?? ""),
   attribution: AttributionParamsInputSchema,
   utm_source: UtmOptionalString,
   utm_medium: UtmOptionalString,
@@ -89,13 +89,13 @@ const CommonEnquiryMetaSchema = z.object({
 });
 
 const RawEnquirySubmissionSchema = CommonEnquiryMetaSchema.extend({
-  name: z.string().default(''),
-  email: z.string().default(''),
+  name: z.string().default(""),
+  email: z.string().default(""),
   organisation: z.string().optional(),
   organization: z.string().optional(),
-  country: z.string().default(''),
-  interest: z.string().default(''),
-  message: z.string().default(''),
+  country: z.string().default(""),
+  interest: z.string().default(""),
+  message: z.string().default(""),
   consent: z.boolean().default(false),
 });
 
@@ -164,7 +164,7 @@ function buildAttributionInput(
 function formatZodIssues(issues: z.ZodIssue[]): Record<string, string> {
   const fieldErrors: Record<string, string> = {};
   for (const issue of issues) {
-    const path = issue.path.join('.') || 'form';
+    const path = issue.path.join(".") || "form";
     if (!fieldErrors[path]) {
       fieldErrors[path] = issue.message;
     }
@@ -176,12 +176,18 @@ function formatZodIssues(issues: z.ZodIssue[]): Record<string, string> {
  * Validates and normalizes submissions from the IBGF EnquiryForm,
  * reusing the exact field rules from lib/enquiry-validation.ts.
  */
-export function validateEnquirySubmissionPayload(rawBody: unknown): EnquiryValidationResult {
-  if (typeof rawBody !== 'object' || rawBody === null || Array.isArray(rawBody)) {
+export function validateEnquirySubmissionPayload(
+  rawBody: unknown,
+): EnquiryValidationResult {
+  if (
+    typeof rawBody !== "object" ||
+    rawBody === null ||
+    Array.isArray(rawBody)
+  ) {
     return {
       success: false,
-      message: 'Please check your submission fields and try again.',
-      errors: { form: 'Request body must be a JSON object.' },
+      message: "Please check your submission fields and try again.",
+      errors: { form: "Request body must be a JSON object." },
     };
   }
 
@@ -189,7 +195,7 @@ export function validateEnquirySubmissionPayload(rawBody: unknown): EnquiryValid
   if (!parsed.success) {
     return {
       success: false,
-      message: 'Please check your enquiry details and try again.',
+      message: "Please check your enquiry details and try again.",
       errors: formatZodIssues(parsed.error.issues),
     };
   }
@@ -202,11 +208,11 @@ export function validateEnquirySubmissionPayload(rawBody: unknown): EnquiryValid
       success: true,
       data: {
         honeypotTriggered: true,
-        name: '',
-        email: '',
-        country: '',
+        name: "",
+        email: "",
+        country: "",
         interest: INTEREST_OPTIONS[0],
-        message: '',
+        message: "",
         consent: false,
         timezone: data.timezone,
         route: data.route,
@@ -218,9 +224,9 @@ export function validateEnquirySubmissionPayload(rawBody: unknown): EnquiryValid
   const formValues: EnquiryFormValues = {
     name: data.name,
     email: data.email,
-    organisation: data.organisation ?? data.organization ?? '',
+    organisation: data.organisation ?? data.organization ?? "",
     country: data.country,
-    interest: data.interest as EnquiryFormValues['interest'],
+    interest: data.interest as EnquiryFormValues["interest"],
     message: data.message,
     consent: data.consent,
     website: data.website,
@@ -228,13 +234,13 @@ export function validateEnquirySubmissionPayload(rawBody: unknown): EnquiryValid
 
   const { errors } = validateAllEnquiryFields(formValues);
   if (errors.consent) {
-    errors.consent = 'Please confirm consent before submitting your enquiry.';
+    errors.consent = "Please confirm consent before submitting your enquiry.";
   }
 
   if (Object.keys(errors).length > 0) {
     return {
       success: false,
-      message: 'Please check your enquiry details and try again.',
+      message: "Please check your enquiry details and try again.",
       errors: errors as Record<string, string>,
     };
   }
@@ -252,7 +258,9 @@ export function validateEnquirySubmissionPayload(rawBody: unknown): EnquiryValid
       interest: trimmed.interest as InterestOption,
       message: trimmed.message,
       consent: trimmed.consent,
-      timezone: isValidTimeZone(data.timezone) ? data.timezone : DEFAULT_TIMEZONE,
+      timezone: isValidTimeZone(data.timezone)
+        ? data.timezone
+        : DEFAULT_TIMEZONE,
       route: data.route,
       attribution,
     },
@@ -271,7 +279,9 @@ export interface LeadsQueryInput {
 
 export const LeadsQuerySchema: z.ZodType<LeadsQueryInput> = z
   .object({
-    range: z.enum(['today', 'yesterday', '7days', '1month', 'custom']).default('today'),
+    range: z
+      .enum(["today", "yesterday", "7days", "1month", "custom"])
+      .default("today"),
     startDate: z.string().trim().optional(),
     endDate: z.string().trim().optional(),
     timezone: z
@@ -279,53 +289,54 @@ export const LeadsQuerySchema: z.ZodType<LeadsQueryInput> = z
       .trim()
       .default(DEFAULT_TIMEZONE)
       .refine((tz) => isValidTimeZone(tz), {
-        message: 'Invalid IANA timezone.',
+        message: "Invalid IANA timezone.",
       }),
     interest: z.enum(INTEREST_OPTIONS).optional(),
     page: z
       .string()
       .regex(/^\d+$/)
-      .default('1')
+      .default("1")
       .transform(Number)
-      .refine((val) => val >= 1, { message: 'page must be at least 1.' }),
+      .refine((val) => val >= 1, { message: "page must be at least 1." }),
     limit: z
       .string()
       .regex(/^\d+$/)
-      .default('10')
+      .default("10")
       .transform(Number)
       .refine((val) => val >= 1 && val <= 100, {
-        message: 'limit must be between 1 and 100.',
+        message: "limit must be between 1 and 100.",
       }),
   })
   .refine(
     (data) => {
-      if (data.range === 'custom') {
+      if (data.range === "custom") {
         return Boolean(data.startDate && data.endDate);
       }
       return true;
     },
     {
       message: "startDate and endDate are required when range is 'custom'.",
-      path: ['range'],
+      path: ["range"],
     },
   )
   .refine(
-    (data) => !data.startDate || isValidDateInput(data.startDate, data.timezone),
+    (data) =>
+      !data.startDate || isValidDateInput(data.startDate, data.timezone),
     {
-      message: 'Invalid startDate.',
-      path: ['startDate'],
+      message: "Invalid startDate.",
+      path: ["startDate"],
     },
   )
   .refine(
     (data) => !data.endDate || isValidDateInput(data.endDate, data.timezone),
     {
-      message: 'Invalid endDate.',
-      path: ['endDate'],
+      message: "Invalid endDate.",
+      path: ["endDate"],
     },
   )
   .refine(
     (data) => {
-      if (data.range === 'custom' && data.startDate && data.endDate) {
+      if (data.range === "custom" && data.startDate && data.endDate) {
         if (
           !isValidDateInput(data.startDate, data.timezone) ||
           !isValidDateInput(data.endDate, data.timezone)
@@ -333,7 +344,7 @@ export const LeadsQuerySchema: z.ZodType<LeadsQueryInput> = z
           return true;
         }
         const { start, end } = getDateRangeBounds(
-          'custom',
+          "custom",
           data.startDate,
           data.endDate,
           data.timezone,
@@ -343,7 +354,7 @@ export const LeadsQuerySchema: z.ZodType<LeadsQueryInput> = z
       return true;
     },
     {
-      message: 'startDate must be before or equal to endDate.',
-      path: ['startDate'],
+      message: "startDate must be before or equal to endDate.",
+      path: ["startDate"],
     },
   );

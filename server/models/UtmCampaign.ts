@@ -1,5 +1,5 @@
-import mongoose, { Schema, type Document, type Model } from 'mongoose';
-import { DEFAULT_ROUTE, UTM_MAX_VALUE_LENGTH } from '@/server/config/constants';
+import mongoose, { Schema, type Document, type Model } from "mongoose";
+import { DEFAULT_ROUTE, UTM_MAX_VALUE_LENGTH } from "@/server/config/constants";
 
 export interface IUtmCampaign extends Document {
   userId: mongoose.Types.ObjectId;
@@ -47,13 +47,13 @@ const UtmCampaignSchema = new Schema<IUtmCampaign>(
     userId: {
       type: Schema.Types.ObjectId,
       required: true,
-      ref: 'User',
+      ref: "User",
       index: true,
     },
     businessInfoId: {
       type: Schema.Types.ObjectId,
       required: true,
-      ref: 'BusinessInfo',
+      ref: "BusinessInfo",
       unique: true,
     },
     route: {
@@ -95,7 +95,7 @@ const UtmCampaignSchema = new Schema<IUtmCampaign>(
   },
   {
     timestamps: true,
-    autoIndex: process.env.NODE_ENV !== 'production',
+    autoIndex: process.env.NODE_ENV !== "production",
   },
 );
 
@@ -104,6 +104,10 @@ UtmCampaignSchema.index({ userId: 1, utm_source: 1, utm_campaign: 1 });
 
 const UtmCampaign: Model<IUtmCampaign> =
   mongoose.models.UtmCampaign ||
-  mongoose.model<IUtmCampaign>('UtmCampaign', UtmCampaignSchema, 'utm_campaigns');
+  mongoose.model<IUtmCampaign>(
+    "UtmCampaign",
+    UtmCampaignSchema,
+    "utm_campaigns",
+  );
 
 export default UtmCampaign;

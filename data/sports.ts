@@ -112,8 +112,7 @@ export const SPORTS: ReadonlyArray<SportItem> = [
     label: "SAND & TEAM",
     image: "/images/sports/beach-handball.webp",
     alt: "Beach handball athlete leaping for an aerial shot on a sand court",
-    description:
-      "Quick decisions, aerial skill and a new rhythm on the sand.",
+    description: "Quick decisions, aerial skill and a new rhythm on the sand.",
     detail:
       "A beach adaptation of handball. Ask about future opportunities for teams, technical officials and event organisers.",
   },

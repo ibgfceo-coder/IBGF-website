@@ -1,8 +1,8 @@
-import mongoose, { type ClientSession } from 'mongoose';
-import type { InterestOption } from '@/data/content';
-import BusinessInfo, { type IBusinessInfo } from '@/server/models/BusinessInfo';
-import User, { type IUser } from '@/server/models/User';
-import UtmCampaign, { type IUtmCampaign } from '@/server/models/UtmCampaign';
+import mongoose, { type ClientSession } from "mongoose";
+import type { InterestOption } from "@/data/content";
+import BusinessInfo, { type IBusinessInfo } from "@/server/models/BusinessInfo";
+import User, { type IUser } from "@/server/models/User";
+import UtmCampaign, { type IUtmCampaign } from "@/server/models/UtmCampaign";
 
 export interface CreateUserInput {
   name: string;
@@ -88,26 +88,28 @@ export interface PopulatedLeadRecord {
 }
 
 function isUnsupportedTransactionError(error: unknown): boolean {
-  if (!error || typeof error !== 'object') {
+  if (!error || typeof error !== "object") {
     return false;
   }
   const err = error as { code?: number; message?: string };
   return (
     err.code === 20 ||
-    (typeof err.message === 'string' &&
-      err.message.includes('Transaction numbers are only allowed on a replica set'))
+    (typeof err.message === "string" &&
+      err.message.includes(
+        "Transaction numbers are only allowed on a replica set",
+      ))
   );
 }
 
 function isDuplicateKeyError(error: unknown): boolean {
-  if (!error || typeof error !== 'object') {
+  if (!error || typeof error !== "object") {
     return false;
   }
   return (error as { code?: number }).code === 11000;
 }
 
 function isTransientTransactionError(error: unknown): boolean {
-  if (!error || typeof error !== 'object') {
+  if (!error || typeof error !== "object") {
     return false;
   }
   const err = error as {
@@ -118,9 +120,11 @@ function isTransientTransactionError(error: unknown): boolean {
   };
   return (
     err.code === 112 ||
-    Boolean(err.hasErrorLabel?.('TransientTransactionError')) ||
-    Boolean(err.errorLabels?.includes('TransientTransactionError')) ||
-    Boolean(err.errorResponse?.errorLabels?.includes('TransientTransactionError'))
+    Boolean(err.hasErrorLabel?.("TransientTransactionError")) ||
+    Boolean(err.errorLabels?.includes("TransientTransactionError")) ||
+    Boolean(
+      err.errorResponse?.errorLabels?.includes("TransientTransactionError"),
+    )
   );
 }
 
@@ -169,7 +173,9 @@ async function runWithOptionalTransaction<T>(
   return work(undefined);
 }
 
-function buildUserUpdateSet(userData: CreateUserInput): Record<string, unknown> {
+function buildUserUpdateSet(
+  userData: CreateUserInput,
+): Record<string, unknown> {
   const updateSet: Record<string, unknown> = {
     name: userData.name,
     country: userData.country,
@@ -217,7 +223,9 @@ export class LeadRepository {
       return { businessInfo, campaign };
     } catch (error) {
       if (!session) {
-        await BusinessInfo.deleteOne({ _id: businessInfo._id }).catch(() => undefined);
+        await BusinessInfo.deleteOne({ _id: businessInfo._id }).catch(
+          () => undefined,
+        );
       }
       throw error;
     }
@@ -233,7 +241,7 @@ export class LeadRepository {
     user: IUser;
     businessInfo: IBusinessInfo;
     campaign: IUtmCampaign;
-    userStatus: 'existing';
+    userStatus: "existing";
   }> {
     const sessionOpts = session ? { session } : {};
     const updatedUser = await User.findByIdAndUpdate(
@@ -241,7 +249,7 @@ export class LeadRepository {
       {
         $set: buildUserUpdateSet(userData),
       },
-      { returnDocument: 'after', ...sessionOpts },
+      { returnDocument: "after", ...sessionOpts },
     );
 
     const resolvedUser = updatedUser ?? existing;
@@ -256,7 +264,7 @@ export class LeadRepository {
       user: resolvedUser,
       businessInfo,
       campaign,
-      userStatus: 'existing',
+      userStatus: "existing",
     };
   }
 
@@ -268,7 +276,7 @@ export class LeadRepository {
     user: IUser;
     businessInfo: IBusinessInfo;
     campaign: IUtmCampaign;
-    userStatus: 'new' | 'existing';
+    userStatus: "new" | "existing";
   }> {
     try {
       return await runWithOptionalTransaction(async (session) => {
@@ -285,28 +293,28 @@ export class LeadRepository {
         }
 
         const sessionOpts = session ? { session } : {};
-        const [createdUser] = await User.create(
-          [userData],
-          sessionOpts,
-        );
+        const [createdUser] = await User.create([userData], sessionOpts);
 
         try {
-          const { businessInfo, campaign } = await this.insertBusinessInfoAndCampaign(
-            createdUser._id as mongoose.Types.ObjectId,
-            businessData,
-            campaignData,
-            session,
-          );
+          const { businessInfo, campaign } =
+            await this.insertBusinessInfoAndCampaign(
+              createdUser._id as mongoose.Types.ObjectId,
+              businessData,
+              campaignData,
+              session,
+            );
 
           return {
             user: createdUser,
             businessInfo,
             campaign,
-            userStatus: 'new' as const,
+            userStatus: "new" as const,
           };
         } catch (error) {
           if (!session) {
-            await User.deleteOne({ _id: createdUser._id }).catch(() => undefined);
+            await User.deleteOne({ _id: createdUser._id }).catch(
+              () => undefined,
+            );
           }
           throw error;
         }
@@ -346,35 +354,38 @@ export class LeadRepository {
         : [
             {
               $lookup: {
-                from: 'business_infos',
-                localField: 'businessInfoId',
-                foreignField: '_id',
-                as: 'businessDoc',
+                from: "business_infos",
+                localField: "businessInfoId",
+                foreignField: "_id",
+                as: "businessDoc",
               },
             } satisfies mongoose.PipelineStage.FacetPipelineStage,
             {
-              $unwind: { path: '$businessDoc', preserveNullAndEmptyArrays: true },
+              $unwind: {
+                path: "$businessDoc",
+                preserveNullAndEmptyArrays: true,
+              },
             } satisfies mongoose.PipelineStage.FacetPipelineStage,
           ]),
       {
         $lookup: {
-          from: 'users',
-          localField: 'userId',
-          foreignField: '_id',
-          as: 'userDoc',
+          from: "users",
+          localField: "userId",
+          foreignField: "_id",
+          as: "userDoc",
         },
       },
-      { $unwind: { path: '$userDoc', preserveNullAndEmptyArrays: true } },
+      { $unwind: { path: "$userDoc", preserveNullAndEmptyArrays: true } },
       {
         $addFields: {
-          userCreatedAt: '$userDoc.createdAt',
-          utmCreatedAt: '$createdAt',
+          userCreatedAt: "$userDoc.createdAt",
+          utmCreatedAt: "$createdAt",
         },
       },
       {
         $replaceRoot: {
           newRoot: {
-            $mergeObjects: ['$userDoc', '$businessDoc', '$$ROOT'],
+            $mergeObjects: ["$userDoc", "$businessDoc", "$$ROOT"],
           },
         },
       },
@@ -403,16 +414,16 @@ export class LeadRepository {
       pipeline.push(
         {
           $lookup: {
-            from: 'business_infos',
-            localField: 'businessInfoId',
-            foreignField: '_id',
-            as: 'businessDoc',
+            from: "business_infos",
+            localField: "businessInfoId",
+            foreignField: "_id",
+            as: "businessDoc",
           },
         },
-        { $unwind: { path: '$businessDoc', preserveNullAndEmptyArrays: true } },
+        { $unwind: { path: "$businessDoc", preserveNullAndEmptyArrays: true } },
         {
           $match: {
-            'businessDoc.interest': filter.interest,
+            "businessDoc.interest": filter.interest,
           },
         },
       );
@@ -420,7 +431,7 @@ export class LeadRepository {
 
     pipeline.push({
       $facet: {
-        metadata: [{ $count: 'total' }],
+        metadata: [{ $count: "total" }],
         items: [
           { $skip: skip },
           { $limit: filter.limit },

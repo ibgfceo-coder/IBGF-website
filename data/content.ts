@@ -24,7 +24,8 @@ export const HOST_PILLARS = [
   {
     index: "03",
     title: "A longer-lasting ambition",
-    description: "Explore pathways for tourism, skills and coastal stewardship.",
+    description:
+      "Explore pathways for tourism, skills and coastal stewardship.",
   },
 ] as const;
 
@@ -62,17 +63,17 @@ export const FAQS = [
   {
     question: "How can my organisation connect with IBGF?",
     answer:
-      "Choose “Federation membership” in the enquiry form and introduce your organisation. This prototype previews the enquiry journey; eligibility and affiliation terms require confirmation.",
+      "Choose “Federation membership” in the enquiry form and introduce your organisation. Eligibility and affiliation terms will be shared by the federation.",
   },
   {
     question: "Can a destination propose hosting beach games?",
     answer:
-      "Yes, this design includes a hosting enquiry route for tourism bodies, cities, destinations and organisers. Event formats, bids, requirements and dates will need agreement with the federation.",
+      "Yes, this site includes a hosting enquiry route for tourism bodies, cities, destinations and organisers. Event formats, bids, requirements and dates will need agreement with the federation.",
   },
   {
     question: "What does the business hub include?",
     answer:
-      "It groups the supplied memorandum into events, athlete development, destinations, commerce, media, technology and partnerships. It is an enquiry platform concept; services and transactions are not live.",
+      "It covers events, athlete development, destinations, commerce, media, technology and partnerships. Use the enquiry form to connect with our team on any pathway.",
   },
   {
     question: "Where can I find event dates and registration?",

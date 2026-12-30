@@ -42,7 +42,9 @@ function sanitizeAttributionRecord(raw: unknown): ApprovedUtmParams {
   return cleaned;
 }
 
-export function extractApprovedUtmFromSearch(search: string): ApprovedUtmParams {
+export function extractApprovedUtmFromSearch(
+  search: string,
+): ApprovedUtmParams {
   if (!search) return {};
 
   const query = search.startsWith("?") ? search.slice(1) : search;
@@ -104,7 +106,7 @@ function writeStoredAttribution(params: ApprovedUtmParams): void {
   try {
     window.sessionStorage.setItem(
       ATTRIBUTION_STORAGE_KEY,
-      JSON.stringify(params)
+      JSON.stringify(params),
     );
   } catch {
     // Keep memory fallback when sessionStorage writes fail (e.g. setItem throws).

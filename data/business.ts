@@ -115,7 +115,7 @@ export const BUSINESS_PATHWAYS: ReadonlyArray<BusinessPathway> = [
     ],
     clauses: [35, 36, 37, 68],
     scope:
-      "Sports technology; registration, timing, scoring and administration; AI and analytics; websites, apps and digital platforms; lawful sports, tourism, performance and business data services. This prototype does not provide these operational services.",
+      "Sports technology; registration, timing, scoring and administration; AI and analytics; websites, apps and digital platforms; lawful sports, tourism, performance and business data services.",
   },
   {
     id: "partnerships-sustainable-growth",

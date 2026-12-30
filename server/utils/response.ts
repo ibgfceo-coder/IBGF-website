@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
 
-export function sendSuccess<T>(data: T, message = 'Success', status = 200) {
+export function sendSuccess<T>(data: T, message = "Success", status = 200) {
   return NextResponse.json(
     {
       success: true,
@@ -16,8 +16,8 @@ export function sendNoContent() {
 }
 
 export function sendError(
-  message = 'Error',
-  code = 'UNKNOWN_ERROR',
+  message = "Error",
+  code = "UNKNOWN_ERROR",
   status = 500,
   errors?: unknown,
 ) {

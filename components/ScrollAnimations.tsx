@@ -31,9 +31,7 @@ export function ScrollAnimations() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reducedMotion.matches) {
       return;
     }
@@ -56,13 +54,15 @@ export function ScrollAnimations() {
       {
         threshold: 0.01,
         rootMargin: "0px 0px -16px 0px",
-      }
+      },
     );
 
     const revealIfInOrAboveViewport = () => {
       const thresholdY = window.innerHeight * 0.98;
       document
-        .querySelectorAll<HTMLElement>("[data-reveal-init]:not([data-revealed])")
+        .querySelectorAll<HTMLElement>(
+          "[data-reveal-init]:not([data-revealed])",
+        )
         .forEach((el) => {
           const rect = el.getBoundingClientRect();
           if (rect.top < thresholdY) {
@@ -73,7 +73,8 @@ export function ScrollAnimations() {
     };
 
     const registerTargets = (container: ParentNode = document) => {
-      const elements = container.querySelectorAll<HTMLElement>(REVEAL_SELECTORS);
+      const elements =
+        container.querySelectorAll<HTMLElement>(REVEAL_SELECTORS);
       elements.forEach((el, idx) => {
         if (registeredInEffect.has(el)) return;
         registeredInEffect.add(el);
@@ -92,7 +93,7 @@ export function ScrollAnimations() {
           el.parentElement?.classList.contains("footer-top");
         if (isCardOrItem && el.parentElement) {
           const siblingIndex = Array.from(el.parentElement.children).indexOf(
-            el
+            el,
           );
           const delayMs = Math.min(Math.max(siblingIndex, 0) % 3, 2) * 80;
           el.style.setProperty("--reveal-delay", `${delayMs}ms`);
@@ -130,7 +131,9 @@ export function ScrollAnimations() {
       const doc = document.documentElement;
       const scrollable = doc.scrollHeight - window.innerHeight;
       const next =
-        scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+        scrollable > 0
+          ? Math.min(1, Math.max(0, window.scrollY / scrollable))
+          : 0;
       setScrollProgress(next);
       revealIfInOrAboveViewport();
     };

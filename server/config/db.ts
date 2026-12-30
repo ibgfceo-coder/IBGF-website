@@ -1,4 +1,4 @@
-import mongoose, { type Mongoose } from 'mongoose';
+import mongoose, { type Mongoose } from "mongoose";
 
 interface MongooseCache {
   conn: Mongoose | null;
@@ -25,7 +25,7 @@ if (!globalThis.__ibgfMongooseCache) {
 async function connectToDatabase(): Promise<Mongoose> {
   const mongoUri = process.env.MONGODB_URI?.trim();
   if (!mongoUri) {
-    throw new Error('MONGODB_URI environment variable is not configured.');
+    throw new Error("MONGODB_URI environment variable is not configured.");
   }
 
   if (cached.conn && mongoose.connection.readyState === 1) {

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { manrope, outfit } from "@/app/fonts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SnowEffect } from "@/components/SnowEffect";
 import "./globals.css";
 
 const SITE_TITLE = "IBGF — A world of sport. One shared shore.";
@@ -60,6 +61,7 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <SiteFooter />
+        <SnowEffect />
       </body>
     </html>
   );

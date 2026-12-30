@@ -1,6 +1,6 @@
-import mongoose, { Schema, type Document, type Model } from 'mongoose';
-import { INTEREST_OPTIONS, type InterestOption } from '@/data/content';
-import { ENQUIRY_FIELD_LIMITS } from '@/server/config/constants';
+import mongoose, { Schema, type Document, type Model } from "mongoose";
+import { INTEREST_OPTIONS, type InterestOption } from "@/data/content";
+import { ENQUIRY_FIELD_LIMITS } from "@/server/config/constants";
 
 export interface IBusinessInfo extends Document {
   userId: mongoose.Types.ObjectId;
@@ -18,7 +18,7 @@ const BusinessInfoSchema = new Schema<IBusinessInfo>(
     userId: {
       type: Schema.Types.ObjectId,
       required: true,
-      ref: 'User',
+      ref: "User",
       index: true,
     },
     organisation: {
@@ -53,7 +53,7 @@ const BusinessInfoSchema = new Schema<IBusinessInfo>(
   },
   {
     timestamps: true,
-    autoIndex: process.env.NODE_ENV !== 'production',
+    autoIndex: process.env.NODE_ENV !== "production",
   },
 );
 
@@ -63,6 +63,10 @@ BusinessInfoSchema.index({ interest: 1, createdAt: -1 });
 
 const BusinessInfo: Model<IBusinessInfo> =
   mongoose.models.BusinessInfo ||
-  mongoose.model<IBusinessInfo>('BusinessInfo', BusinessInfoSchema, 'business_infos');
+  mongoose.model<IBusinessInfo>(
+    "BusinessInfo",
+    BusinessInfoSchema,
+    "business_infos",
+  );
 
 export default BusinessInfo;
