@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function FederationIntro() {
   return (
     <section id="federation" className="section wrap intro">
@@ -27,9 +29,9 @@ export function FederationIntro() {
           new generation of beach sport.
         </p>
         <div className="intro-links">
-          <a className="text-link" href="#about-beach-games">
+          <Link className="text-link" href="/about">
             About Beach Games
-          </a>
+          </Link>
           <a className="text-link" href="#structure">
             Meet the federation structure
           </a>

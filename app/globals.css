@@ -2779,14 +2779,39 @@ header nav .button.small {
   margin-top: 0;
 }
 
-/* Visible About Beach Games section */
+/* Visible About Beach Games section & dedicated /about page */
 .about-games {
   background: #fff;
   border-top: 1px solid var(--line);
 }
 
+.about-page {
+  border-top: 0;
+  padding-top: 44px;
+  min-height: calc(100svh - 118px);
+}
+
+.about-page-crumb {
+  margin-bottom: 24px;
+}
+
+.about-page-title {
+  font-family: var(--font-outfit), "Arial Narrow", Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(36px, 4vw, 56px);
+  letter-spacing: -1.6px;
+  line-height: 1.02;
+  margin-bottom: 0;
+  max-width: none;
+  color: var(--ink);
+}
+
+.about-page-title > span,
 .about-games h2 span {
   color: var(--teal);
+  font-size: 1em;
+  letter-spacing: inherit;
+  white-space: normal;
 }
 
 .about-games-grid {

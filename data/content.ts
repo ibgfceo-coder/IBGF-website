@@ -83,7 +83,7 @@ export const FAQS = [
 ] as const;
 
 export const NAV_LINKS = [
-  { href: "/#federation", label: "About" },
+  { href: "/about", label: "About" },
   { href: "/#sports", label: "Beach sports" },
   { href: "/#games", label: "Games & hosting" },
   { href: "/beach-festival", label: "Beach Festival" },
@@ -91,8 +91,8 @@ export const NAV_LINKS = [
 ] as const;
 
 export const FOOTER_COLUMN_ONE = [
-  { href: "/#federation", label: "About IBGF" },
-  { href: "/#about-beach-games", label: "About Beach Games" },
+  { href: "/about", label: "About Beach Games" },
+  { href: "/#federation", label: "The federation" },
   { href: "/#sports", label: "Beach sports" },
   { href: "/#games", label: "Games & hosting" },
 ] as const;

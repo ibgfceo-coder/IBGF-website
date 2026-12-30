@@ -136,7 +136,7 @@ export function SiteHeader() {
         >
           {NAV_LINKS.map((link) => {
             const isCurrent =
-              link.href === "/beach-festival" && pathname === "/beach-festival";
+              !link.href.includes("#") && pathname === link.href;
             return (
               <Link
                 key={link.href}

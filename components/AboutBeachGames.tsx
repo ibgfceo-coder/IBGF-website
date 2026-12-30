@@ -1,10 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { ABOUT_BEACH_GAMES, SPORTS } from "@/data/sports";
 
-export function AboutBeachGames() {
+interface AboutBeachGamesProps {
+  isDedicatedPage?: boolean;
+}
+
+export function AboutBeachGames({
+  isDedicatedPage = false,
+}: AboutBeachGamesProps) {
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
   const toggleSport = (id: string) => {
@@ -14,18 +21,38 @@ export function AboutBeachGames() {
   return (
     <section
       id="about-beach-games"
-      className="about-games section"
+      className={
+        isDedicatedPage
+          ? "about-games about-page section"
+          : "about-games section"
+      }
       aria-labelledby="about-beach-games-heading"
     >
       <div className="wrap">
+        {isDedicatedPage ? (
+          <div className="about-page-crumb">
+            <Link href="/" className="text-link">
+              Back to IBGF home
+            </Link>
+          </div>
+        ) : null}
+
         <div className="section-heading">
           <div>
             <p className="eyebrow">ABOUT BEACH GAMES</p>
-            <h2 id="about-beach-games-heading">
-              THE SPORTS BEHIND
-              <br />
-              <span>THE SHORELINE.</span>
-            </h2>
+            {isDedicatedPage ? (
+              <h1 id="about-beach-games-heading" className="about-page-title">
+                THE SPORTS BEHIND
+                <br />
+                <span>THE SHORELINE.</span>
+              </h1>
+            ) : (
+              <h2 id="about-beach-games-heading">
+                THE SPORTS BEHIND
+                <br />
+                <span>THE SHORELINE.</span>
+              </h2>
+            )}
           </div>
           <p>
             Explore {ABOUT_BEACH_GAMES.length} featured disciplines drawn from
@@ -54,6 +81,7 @@ export function AboutBeachGames() {
                       src={sport.image}
                       alt={sport.alt ?? sport.name}
                       fill
+                      priority={isDedicatedPage && index < 2}
                       sizes="(max-width: 768px) 100vw, 48vw"
                     />
                   ) : null}
@@ -103,9 +131,9 @@ export function AboutBeachGames() {
             General discipline overviews — official IBGF technical rules and
             competition formats await federation confirmation.
           </p>
-          <a className="text-link" href="#sports">
+          <Link className="text-link" href="/#sports">
             Browse all {SPORTS.length} disciplines
-          </a>
+          </Link>
         </div>
       </div>
     </section>
